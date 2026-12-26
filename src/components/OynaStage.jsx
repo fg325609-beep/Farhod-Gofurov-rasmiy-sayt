@@ -60,7 +60,7 @@ export default function OynaStage() {
           if (!engine.poll()) return;
           measure();
           host.classList.add(styles.on);
-          setTimeout(() => !dead && stage.setPower(true), reduced ? 0 : 450);
+          setTimeout(() => !dead && !stage.chosen && stage.setPower(true), reduced ? 0 : 450);
         }
       } catch (err) {
         console.warn('Bino chizilmadi, oʻrniga surat koʻrsatiladi:', err?.message);
@@ -91,7 +91,12 @@ export default function OynaStage() {
       stage.attach(null);
       host.classList.add(styles.fallback);
       host.classList.add(styles.on);
+      // Surat ham kalitga boʻysunadi.
+      if (!stage.chosen) stage.setPower(true);
+      dim();
     };
+    // Faqat surat rejimida koʻrinadi (CSS: .fallback.dark).
+    const dim = () => host.classList.toggle(styles.dark, !stage.power);
 
     const norm = (e) => [(e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2];
     const onMove = (e) => {
@@ -138,7 +143,10 @@ export default function OynaStage() {
     window.addEventListener('click', onClick);
     window.addEventListener('input', wake);
     canvas.addEventListener('webglcontextlost', onLost);
-    const off = stage.subscribe(wake);
+    const off = stage.subscribe(() => {
+      wake();
+      dim();
+    });
     return () => {
       dead = true;
       off();

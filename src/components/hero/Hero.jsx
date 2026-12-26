@@ -119,7 +119,8 @@ export default function Hero({ lang }) {
     };
     const onLeave = () => {
       active = false;
-      if (!raf) raf = requestAnimationFrame(frame);
+      // Sichqoncha hali qimirlamagan boʻlsa, harflar oʻlchanmagan — kadr kerak emas.
+      if (!raf && centers.length) raf = requestAnimationFrame(frame);
     };
     const onScroll = () => active && measure();
 

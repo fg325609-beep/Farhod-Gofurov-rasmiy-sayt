@@ -41,6 +41,7 @@ export default function Switch({ lang }) {
       aria-label={tr(ui.hero.lightLabel, lang)}
       onClick={() => {
         click(!on);
+        stage.chosen = true;
         stage.setPower(!on);
       }}
     >

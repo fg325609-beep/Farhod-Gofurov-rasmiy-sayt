@@ -17,6 +17,10 @@
 }
 .fallback {
   background: #0b1450 url('/bino.jpg') 60% center / cover no-repeat;
+  transition: filter 0.35s ease;
+}
+.fallback.dark {
+  filter: brightness(0.32) saturate(0.45);
 }
 .fallback .canvas {
   display: none;

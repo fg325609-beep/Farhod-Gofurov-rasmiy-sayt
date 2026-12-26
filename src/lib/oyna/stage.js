@@ -3,6 +3,8 @@
 export const stage = {
   engine: null,
   power: false,
+  // Foydalanuvchi kalitni oʻzi bosganmi — bosgan boʻlsa, avtomatik yoqmaymiz.
+  chosen: false,
   cfg: { naqsh: 'atlas', rang: 'firuza', tezlik: 1, oyna: 'brauzer' },
   text: '',
   idle: ['SALOM'],
@@ -14,6 +16,7 @@ export const stage = {
     Object.assign(engine.cfg, this.cfg);
     engine.idle = this.idle;
     engine.say(this.text);
+    engine.setPower(this.power);
   },
   setPower(on) {
     this.power = on;
