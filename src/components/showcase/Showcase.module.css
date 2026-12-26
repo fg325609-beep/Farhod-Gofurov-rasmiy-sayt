@@ -1,0 +1,368 @@
+.showcase {
+  position: relative;
+  z-index: 1;
+  background: var(--tun);
+}
+
+/* ---------- Sarlavha ---------- */
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: 28px;
+  align-items: end;
+}
+.badge {
+  grid-column: 1 / -1;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 18px 50px rgba(67, 209, 198, 0.18);
+}
+.title {
+  grid-column: 1 / -1;
+  /* «ToshkentGPT» bitta soʻz — telefonda ham sigʻishi kafolatlangan */
+  font-size: min(clamp(3rem, 1rem + 8.2vw, 9rem), calc((100vw - 2 * var(--pad)) / 8.6));
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.lead {
+  grid-column: 1 / span 6;
+  max-width: 34ch;
+}
+.meta {
+  grid-column: 8 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 28px;
+}
+.meta > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.meta dt {
+  font-size: var(--fs-xs);
+  color: var(--ganch-3);
+}
+.meta dd {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* ---------- Sahna: chapda qadamlar, oʻngda yopishqoq qurilma ---------- */
+.stage {
+  --dev-h: 640px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  margin-top: clamp(48px, 8vw, 120px);
+}
+.steps {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+}
+.step {
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0.28;
+  transition: opacity 0.7s var(--ease-out);
+}
+.step:first-child {
+  min-height: 70vh;
+  justify-content: flex-start;
+  padding-top: 18vh;
+}
+.step:last-child {
+  min-height: 72vh;
+}
+.stepOn {
+  opacity: 1;
+}
+.stepTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.stepText {
+  color: var(--ganch-2);
+  max-width: 38ch;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+.inline {
+  display: none;
+}
+
+.sticky {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  position: sticky;
+  top: max(calc(var(--nav-h) + 12px), calc(50vh - var(--dev-h) / 2));
+  height: var(--dev-h);
+  align-self: start;
+  display: grid;
+  place-items: center;
+}
+.glow {
+  position: absolute;
+  inset: 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(67, 209, 198, 0.28), rgba(67, 209, 198, 0) 70%);
+  filter: blur(30px);
+  transition:
+    background 1s ease,
+    inset 1s var(--ease-in-out);
+}
+.glow[data-kind='laptop'] {
+  inset: 18% -4%;
+  background: radial-gradient(closest-side, rgba(237, 184, 78, 0.24), rgba(237, 184, 78, 0) 70%);
+}
+
+/* ---------- Qurilma (telefon ↔ noutbuk) ---------- */
+.device {
+  position: relative;
+  transition:
+    width 0.9s var(--ease-in-out),
+    height 0.9s var(--ease-in-out),
+    padding 0.9s var(--ease-in-out),
+    border-radius 0.9s var(--ease-in-out);
+  background: linear-gradient(145deg, #1a2150, #060b26 60%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 4px #04081d,
+    0 40px 80px rgba(3, 6, 24, 0.55);
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0b;
+  transition: border-radius 0.9s var(--ease-in-out);
+  transform: translateZ(0);
+}
+.phone {
+  width: 300px;
+  height: 620px;
+  padding: 11px;
+  border-radius: 52px;
+}
+.phone .screen {
+  border-radius: 42px;
+}
+.laptop {
+  width: min(640px, 100%);
+  height: 410px;
+  padding: 12px 12px 16px;
+  border-radius: 18px 18px 10px 10px;
+}
+.laptop .screen {
+  border-radius: 8px;
+}
+.island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  margin-left: -46px;
+  border-radius: 999px;
+  background: #000;
+  z-index: 5;
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s var(--ease-out);
+}
+.laptop .island {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.base {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 116%;
+  height: 16px;
+  margin-left: -58%;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(180deg, #2a3366, #0a1033);
+  box-shadow: 0 18px 40px rgba(3, 6, 24, 0.5);
+  transform: scaleX(0.4);
+  opacity: 0;
+  transition:
+    transform 0.9s var(--ease-in-out),
+    opacity 0.5s ease;
+}
+.base::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 18%;
+  height: 5px;
+  margin-left: -9%;
+  border-radius: 0 0 8px 8px;
+  background: #050925;
+}
+.laptop .base {
+  transform: none;
+  opacity: 1;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  transition:
+    opacity 0.55s ease,
+    transform 0.8s var(--ease-out),
+    visibility 0s linear 0.55s;
+}
+.layerOn {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.55s ease 0.2s,
+    transform 0.8s var(--ease-out) 0.2s,
+    visibility 0s;
+}
+
+.rail {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  display: grid;
+  gap: 8px;
+  transform: translateY(-50%);
+}
+.rail li {
+  width: 2px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  transition:
+    height 0.6s var(--ease-out),
+    background-color 0.6s ease;
+}
+.rail .railOn {
+  height: 44px;
+  background: var(--firuza);
+}
+
+/* ---------- Pastki qism: texnologiyalar + havola ---------- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: clamp(40px, 6vw, 80px);
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.stack {
+  display: grid;
+  gap: 14px;
+  max-width: 780px;
+}
+.stackLabel {
+  font-size: var(--fs-xs);
+  color: var(--ganch-3);
+}
+.stackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.stackList li {
+  display: inline-flex;
+  align-items: center;
+}
+.stackList li:not(:last-child)::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: var(--firuza);
+  opacity: 0.7;
+}
+
+@media (max-width: 1180px) {
+  .phone {
+    width: 280px;
+    height: 580px;
+  }
+  .stage {
+    --dev-h: 600px;
+  }
+  .laptop {
+    height: 360px;
+  }
+}
+
+@media (max-width: 960px) {
+  .lead,
+  .meta {
+    grid-column: 1 / -1;
+  }
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    grid-column: 1;
+    display: grid;
+    gap: clamp(64px, 14vw, 110px);
+  }
+  .step,
+  .step:first-child,
+  .step:last-child {
+    min-height: 0;
+    padding-top: 0;
+    opacity: 1;
+    justify-content: flex-start;
+  }
+  .sticky {
+    display: none;
+  }
+  .inline {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+  .inline .phone {
+    width: 270px;
+    height: 560px;
+  }
+  .inline .laptop {
+    width: 86%;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 16 / 10.4;
+  }
+}
+
+@media (max-width: 380px) {
+  .inline .phone {
+    width: 252px;
+    height: 524px;
+  }
+}

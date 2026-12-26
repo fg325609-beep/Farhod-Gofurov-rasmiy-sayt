@@ -1,0 +1,97 @@
+.skills {
+  overflow: hidden;
+}
+.marquee {
+  display: grid;
+  gap: 4px;
+  margin-bottom: clamp(72px, 10vw, 140px);
+  transform: rotate(-2deg);
+  margin-inline: -2vw;
+}
+.row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 1.4rem + 6.5vw, 7.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.rowOutline {
+  /* Harf konturlari ustma-ust tushmasin: avval chiziq, ustidan fon rangi */
+  color: var(--lojuvard);
+  -webkit-text-stroke: 3px var(--stroke);
+  paint-order: stroke fill;
+}
+.chunk {
+  display: flex;
+}
+.word {
+  display: inline-flex;
+  align-items: center;
+}
+.sep {
+  display: inline-block;
+  margin: 0 0.35em;
+  color: var(--zarhal);
+  -webkit-text-stroke: 0;
+  font-size: 0.8em;
+  transform: translateY(-0.12em);
+}
+.rowOutline .sep {
+  color: var(--firuza);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: 48px;
+}
+.title {
+  grid-column: 1 / span 5;
+  align-self: start;
+}
+.groups {
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 32px;
+}
+.group {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+.groupTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  color: var(--zarhal);
+}
+.items {
+  display: grid;
+  gap: 6px;
+}
+.items li {
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+}
+
+@media (max-width: 960px) {
+  .title,
+  .groups {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}

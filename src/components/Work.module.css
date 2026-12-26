@@ -1,0 +1,182 @@
+.title {
+  max-width: 16ch;
+}
+.groups {
+  display: grid;
+  gap: clamp(56px, 7vw, 96px);
+  margin-top: clamp(48px, 7vw, 96px);
+}
+.group {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: 20px;
+}
+.groupTitle {
+  grid-column: 1 / span 3;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
+  padding-top: 26px;
+}
+.groupTitle sup {
+  margin-left: 6px;
+  font-size: 0.7em;
+  color: var(--zarhal);
+  font-family: var(--font-text);
+  font-weight: 600;
+}
+.rows {
+  grid-column: 4 / -1;
+}
+.note {
+  grid-column: 4 / -1;
+  max-width: 52ch;
+  padding-top: 22px;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--ganch-2);
+}
+.rowWrap {
+  position: relative;
+}
+.rowWrap:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr) minmax(0, 1.25fr) 32px;
+  gap: 24px;
+  align-items: start;
+  padding: 26px 0 28px;
+  isolation: isolate;
+}
+.link::before {
+  content: '';
+  position: absolute;
+  inset: 0 -20px;
+  z-index: -1;
+  border-radius: 18px;
+  background: var(--hover);
+  transform: scaleY(0.6);
+  opacity: 0;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.4s ease;
+}
+@media (hover: hover) {
+  .link:hover::before,
+  .link:focus-visible::before {
+    transform: none;
+    opacity: 1;
+  }
+}
+.left {
+  font-size: var(--fs-sm);
+  color: var(--ganch-3);
+  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
+}
+.name {
+  display: grid;
+  gap: 4px;
+}
+.nameText {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  transition:
+    transform 0.6s var(--ease-out),
+    color 0.4s ease;
+}
+@media (hover: hover) {
+  .link:hover .nameText {
+    transform: translateX(10px);
+    color: var(--firuza);
+  }
+}
+.sub {
+  font-size: var(--fs-sm);
+  color: var(--zarhal);
+  font-weight: 500;
+}
+.text {
+  color: var(--ganch-2);
+  padding-top: 4px;
+  max-width: 48ch;
+}
+.go {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 4px;
+  border-radius: 50%;
+  color: var(--ganch-2);
+  transition:
+    transform 0.6s var(--ease-out),
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+.go svg {
+  width: 15px;
+  height: 15px;
+}
+@media (hover: hover) {
+  .link:hover .go {
+    transform: rotate(45deg);
+    color: var(--tun);
+    background: var(--firuza);
+  }
+}
+
+@media (max-width: 960px) {
+  .groupTitle,
+  .note,
+  .rows {
+    grid-column: 1 / -1;
+  }
+  .note {
+    padding-top: 0;
+  }
+  .groupTitle {
+    padding-top: 0;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) 32px;
+    gap: 10px 16px;
+  }
+  .left {
+    grid-column: 1;
+    padding-top: 0;
+  }
+  .name {
+    grid-column: 1;
+  }
+  .text {
+    grid-column: 1 / -1;
+  }
+  .go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .left:empty {
+    display: none;
+  }
+  .link::before {
+    inset: 0 -12px;
+  }
+}

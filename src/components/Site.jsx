@@ -1,0 +1,42 @@
+import { ui } from '@/content/ui';
+import { tr } from '@/lib/i18n';
+import { personJsonLd } from '@/lib/seo';
+import MotionRoot from './MotionRoot';
+import OynaStage from './OynaStage';
+import Magnet from './Magnet';
+import Nav from './Nav';
+import Hero from './hero/Hero';
+import Story from './story/Story';
+import About from './About';
+import Showcase from './showcase/Showcase';
+import Journey from './Journey';
+import Work from './Work';
+import Skills from './Skills';
+import Contact from './Contact';
+import Footer from './Footer';
+
+export default function Site({ lang }) {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(lang)) }} />
+      <a className="skip-link" href="#main">
+        {tr(ui.skip, lang)}
+      </a>
+      <MotionRoot />
+      <OynaStage />
+      <Magnet />
+      <Nav lang={lang} />
+      <main id="main">
+        <Hero lang={lang} />
+        <Story lang={lang} />
+        <About lang={lang} />
+        <Showcase lang={lang} />
+        <Journey lang={lang} />
+        <Work lang={lang} />
+        <Skills lang={lang} />
+        <Contact lang={lang} />
+      </main>
+      <Footer lang={lang} />
+    </>
+  );
+}

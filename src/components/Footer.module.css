@@ -1,0 +1,55 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  background: var(--tun);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-block: 26px 30px;
+  font-size: var(--fs-xs);
+  color: var(--ganch-2);
+  border-top: 1px solid var(--line);
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+  color: var(--ganch);
+}
+.copy {
+  margin-right: auto;
+}
+.time time {
+  margin-left: 6px;
+  color: var(--ganch);
+  font-variant-numeric: tabular-nums;
+}
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ganch);
+  font-weight: 600;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+.top svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.5s var(--ease-out);
+}
+.top:hover {
+  background: var(--ganch);
+  color: var(--tun);
+}
+.top:hover svg {
+  transform: translateY(-3px);
+}

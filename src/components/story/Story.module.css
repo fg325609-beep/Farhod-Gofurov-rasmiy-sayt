@@ -1,0 +1,212 @@
+.story {
+  scroll-margin-top: calc(-90vh - var(--nav-h));
+  position: relative;
+  z-index: 1;
+  height: 620vh;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 11, 44, 0.86) 0%, rgba(5, 11, 44, 0.66) 26%, rgba(5, 11, 44, 0) 52%),
+    linear-gradient(0deg, rgba(5, 11, 44, 0.94) 0%, rgba(5, 11, 44, 0.7) 9%, rgba(5, 11, 44, 0) 24%);
+}
+.frame {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-top: var(--nav-h);
+  padding-bottom: 26px;
+}
+.chapters {
+  position: relative;
+}
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(14px, 2.4vh, 26px);
+  pointer-events: none;
+}
+.title {
+  display: flex;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: min(15.5vw, 31vh);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  margin-left: -0.04em;
+}
+.withCode .title {
+  font-size: min(13vw, 21vh);
+}
+.ch {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.04em 0.05em 0.02em 0;
+  margin-right: -0.05em;
+}
+.ch > span {
+  display: inline-block;
+}
+.text {
+  max-width: 33ch;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--ganch);
+  text-wrap: pretty;
+}
+.chapter > * {
+  visibility: hidden;
+}
+.on > * {
+  visibility: visible;
+  pointer-events: auto;
+}
+.chapter > .text,
+.chapter > :nth-child(3) {
+  opacity: 0;
+}
+.on > .text,
+.on > :nth-child(3) {
+  opacity: 1;
+}
+
+:global(.motion-ok) .ch > span {
+  transform: translate3d(0, -108%, 0);
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.8, 0.3);
+}
+:global(.motion-ok) .on .ch > span {
+  transform: none;
+  transition: transform 1s var(--ease-out) calc(0.18s + var(--k) * 70ms);
+}
+:global(.motion-ok) .on ~ .chapter .ch > span {
+  transform: translate3d(0, 108%, 0);
+}
+:global(.motion-ok) .chapter > * {
+  transition: visibility 0s linear 0.6s;
+}
+:global(.motion-ok) .on > * {
+  transition: visibility 0s;
+}
+:global(.motion-ok) .chapter > .text,
+:global(.motion-ok) .chapter > :nth-child(3) {
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+:global(.motion-ok) .on > .text,
+:global(.motion-ok) .on > :nth-child(3) {
+  transform: none;
+  transition:
+    opacity 0.8s ease 0.35s,
+    transform 1s var(--ease-out) 0.35s,
+    visibility 0s;
+}
+:global(.motion-ok) .on > :nth-child(3) {
+  transition-delay: 0.5s, 0.5s, 0s;
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 24px);
+}
+.rail button {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  color: var(--ganch-2);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  transition: color 0.4s ease;
+}
+.rail button:hover,
+.rail button[aria-current] {
+  color: var(--ganch);
+}
+.bar {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(242, 238, 230, 0.22);
+  overflow: hidden;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--zarhal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .shade {
+    background: linear-gradient(0deg, rgba(5, 11, 44, 0.94) 0%, rgba(5, 11, 44, 0.84) 34%, rgba(5, 11, 44, 0) 62%);
+  }
+  .chapter {
+    justify-content: flex-end;
+    padding-bottom: 14px;
+    gap: 10px;
+  }
+  .title {
+    font-size: min(27vw, 17vh);
+  }
+  .withCode .title {
+    font-size: min(24vw, 13vh);
+  }
+  .text {
+    max-width: 44ch;
+    font-size: var(--fs-md);
+  }
+  /* Telefonda faqat faol bobning nomi koʻrinadi, chiziqlar ostida */
+  .rail {
+    position: relative;
+    gap: 8px;
+    padding-bottom: 28px;
+  }
+  .rail button {
+    padding: 14px 0 6px;
+  }
+  .place {
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    white-space: nowrap;
+  }
+  .rail button:not([aria-current]) .place {
+    opacity: 0;
+  }
+  .frame {
+    padding-bottom: 12px;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 961px) {
+  .chapter {
+    gap: 12px;
+  }
+  .withCode .title {
+    font-size: 15vh;
+  }
+  .withCode .text {
+    max-width: 44ch;
+    font-size: var(--fs-md);
+  }
+}
