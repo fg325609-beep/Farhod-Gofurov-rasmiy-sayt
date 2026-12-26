@@ -1,74 +1,73 @@
 /* ==========================================================================
    Farhod Gʻofurov — dizayn tizimi
-   Ranglar oʻzbek meʼmorchiligi va atlas matosidan olingan:
-   lojuvard (lapis), ganch (oq suvoq), firuza, zarhal (oltin), anor.
+   Hamma rang suratlardan olingan: shom osmoni (tun, shom), derazadagi chiroq
+   (chiroq), beton va oq PVX (beton, oq). Boʻlim .t-tun yoki .t-kun boʻladi.
    ========================================================================== */
 
 :root {
-  --lojuvard: #0d1b52;
-  --lojuvard-2: #13246b;
-  --tun: #070f33;
-  --ganch: #f2eee6;
-  --ganch-2: #b9bdd6;
-  --ganch-3: #8188b0;
-  --firuza: #43d1c6;
-  --zarhal: #edb84e;
-  --anor: #e5484d;
+  --tun: #0c1422;
+  --shom: #1c2b45;
+  --siyoh: #111821;
+  --beton: #ece8df;
+  --oq: #ffffff;
+  --chiroq: #ffbe78;
 
-  --line: rgba(242, 238, 230, 0.14);
-  --line-strong: rgba(242, 238, 230, 0.3);
+  /* joriy boʻlim: fon, matn, ikkinchi matn, chiziq, urgʻu, tugma */
+  --bg: var(--tun);
+  --fg: #f4f5f6;
+  --fg-2: #b6c0ce;
+  --line: rgba(214, 226, 244, 0.18);
+  --line-strong: rgba(214, 226, 244, 0.42);
+  --accent: var(--chiroq);
+  --btn-bg: #f4f5f6;
+  --btn-fg: var(--siyoh);
+  --btn-hover: var(--chiroq);
 
-  --font-display: 'Unbounded Variable', 'Unbounded', 'Arial Black', system-ui, sans-serif;
-  --font-text: 'Commissioner Variable', 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Noto Serif Display Variable', 'Noto Serif Display', 'Playfair Display', Georgia, serif;
+  --font: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --pad: clamp(20px, 4.4vw, 72px);
-  --maxw: 1440px;
+  --maxw: 1680px;
   --nav-h: 76px;
 
-  --fs-xs: 0.8125rem;
+  --fs-xs: 0.875rem;
   --fs-sm: 0.9375rem;
   --fs-md: 1.0625rem;
-  --fs-lg: clamp(1.1875rem, 1rem + 0.55vw, 1.375rem);
-  --fs-h3: clamp(1.5rem, 1.12rem + 1.15vw, 2.25rem);
-  --fs-h2: clamp(2.375rem, 1.25rem + 4.1vw, 5rem);
-  --fs-display: clamp(3.25rem, 1rem + 9vw, 9.5rem);
-
-  --hover: #13246b;
-  --stroke: rgba(242, 238, 230, 0.4);
+  --fs-lg: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 0.95vw, 2rem);
+  --fs-h2: clamp(2.75rem, 1.4rem + 4.9vw, 6.25rem);
 
   color-scheme: dark;
 }
+@media (max-width: 700px) {
+  :root {
+    --nav-h: 62px;
+  }
+}
 
-/* Kunduzgi boʻlimlar: tong osmoni rangidagi fon, lojuvard matn. */
-.day {
-  --ganch: #0d1b52;
-  --ganch-2: #46528c;
-  --ganch-3: #5a669c;
-  --firuza: #0b7f77;
-  --zarhal: #b8531b;
-  --anor: #c22f35;
-  --tun: #ffffff;
-  --lojuvard: #e6ecfa;
-  --hover: #ffffff;
-  --line: rgba(13, 27, 82, 0.15);
-  --line-strong: rgba(13, 27, 82, 0.3);
-  --stroke: #8d98c4;
-  position: relative;
-  z-index: 1;
-  background: var(--lojuvard);
-  color: var(--ganch);
+.t-tun {
+  --bg: var(--tun);
+}
+.t-kun {
+  --bg: var(--beton);
+  --fg: var(--siyoh);
+  --fg-2: #48525e;
+  --line: rgba(17, 24, 33, 0.16);
+  --line-strong: rgba(17, 24, 33, 0.4);
+  --accent: #a4560f;
+  --btn-bg: var(--siyoh);
+  --btn-fg: #ffffff;
+  --btn-hover: #2b4a78;
   color-scheme: light;
 }
-/* Bino ustiga «varaq» boʻlib chiqadi / undan koʻtariladi */
-.sheet {
-  border-radius: clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px) 0 0;
-}
-.sheet-end {
-  border-radius: 0 0 clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px);
+.band {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 *,
@@ -80,8 +79,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--lojuvard);
+  background: var(--tun);
   scroll-padding-top: var(--nav-h);
+}
+
+/* Katta monitorlarda hammasi bir oz yiriklashadi */
+@media (min-width: 1700px) and (min-height: 860px) {
+  html {
+    font-size: 112.5%;
+  }
 }
 
 html.lenis,
@@ -98,9 +104,9 @@ html.lenis body {
 body {
   margin: 0;
   min-height: 100svh;
-  background: var(--lojuvard);
-  color: var(--ganch);
-  font-family: var(--font-text);
+  background: var(--tun);
+  color: var(--fg);
+  font-family: var(--font);
   font-size: var(--fs-md);
   line-height: 1.6;
   font-weight: 400;
@@ -109,19 +115,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-}
-
-/* Nozik «don» — sahifaga mato tuyg'usi beradi */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  background-image: url('/noise.png');
-  background-size: 160px 160px;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
 }
 
 img,
@@ -166,14 +159,14 @@ ul {
 }
 
 ::selection {
-  background: var(--firuza);
-  color: var(--tun);
+  background: var(--chiroq);
+  color: var(--siyoh);
 }
 
 :focus-visible {
-  outline: 2px solid var(--firuza);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -189,22 +182,24 @@ ul {
 
 .section {
   position: relative;
-  padding-block: clamp(104px, 13vw, 200px);
+  padding-block: clamp(96px, 11.5vw, 176px);
 }
 
 .h2 {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--serif);
+  font-variation-settings:
+    'wght' 520,
+    'wdth' 80;
   font-size: var(--fs-h2);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
 .lead {
   font-size: var(--fs-lg);
   line-height: 1.5;
-  color: var(--ganch-2);
+  color: var(--fg-2);
   max-width: 40ch;
   text-wrap: pretty;
 }
@@ -228,8 +223,8 @@ ul {
   z-index: 200;
   padding: 12px 18px;
   border-radius: 999px;
-  background: var(--ganch);
-  color: var(--tun);
+  background: #fff;
+  color: var(--siyoh);
   font-weight: 600;
   transform: translateY(-160%);
   transition: transform 0.4s var(--ease-out);
@@ -238,8 +233,19 @@ ul {
   transform: none;
 }
 
-.accent {
-  color: var(--zarhal);
+html.buyum-kursor {
+  cursor: pointer;
+}
+/* Deraza ustida kursor «bosiladi» koʻrinishiga oʻtadi */
+.uy-kursor {
+  cursor: pointer;
+}
+/* iOS: oddiy elementga bosish hodisasi faqat shunda yetib boradi (oynalarni bosish uchun) */
+@media (hover: none) {
+  .sahna-ustida {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -252,13 +258,12 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 0.65em;
-  height: 58px;
-  padding: 0 30px;
-  border-radius: 999px;
-  font-family: var(--font-text);
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 10px;
   font-weight: 600;
-  font-size: var(--fs-sm);
-  letter-spacing: 0.005em;
+  font-size: 1rem;
+  letter-spacing: -0.005em;
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -273,7 +278,7 @@ ul {
   inset: -1px;
   z-index: -1;
   border-radius: inherit;
-  background: var(--firuza);
+  background: var(--btn-hover);
   transform: translate3d(0, 102%, 0);
   transition: transform 0.65s var(--ease-out);
 }
@@ -291,7 +296,7 @@ ul {
     transform: none;
   }
   .btn-ghost:hover {
-    color: var(--tun);
+    color: var(--btn-fg);
     box-shadow: inset 0 0 0 1px transparent;
   }
 }
@@ -316,15 +321,16 @@ ul {
   transform: none;
 }
 .btn-primary {
-  background: var(--ganch);
-  color: var(--tun);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
 }
 .btn-ghost {
-  color: var(--ganch);
+  color: var(--fg);
   box-shadow: inset 0 0 0 1px var(--line-strong);
+  --btn-hover: var(--btn-bg);
 }
 .btn-ghost:focus-visible {
-  color: var(--tun);
+  color: var(--btn-fg);
   box-shadow: inset 0 0 0 1px transparent;
 }
 .btn svg {
@@ -414,7 +420,7 @@ ul {
   display: inline-block;
 }
 .motion-ok [data-aos='words'] .rt-i {
-  transform: translate3d(0, 112%, 0) rotate(4deg);
+  transform: translate3d(0, 112%, 0);
   transform-origin: 0 100%;
   transition: transform 1.15s var(--ease-out);
   transition-delay: calc(var(--aos-delay, 0ms) + var(--wi, 0) * 55ms);

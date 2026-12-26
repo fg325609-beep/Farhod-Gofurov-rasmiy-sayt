@@ -2,7 +2,8 @@ import { ui } from '@/content/ui';
 import { tr } from '@/lib/i18n';
 import { personJsonLd } from '@/lib/seo';
 import MotionRoot from './MotionRoot';
-import OynaStage from './OynaStage';
+import Stage from './Stage';
+import Buyumlar from './Buyumlar';
 import Magnet from './Magnet';
 import Nav from './Nav';
 import Hero from './hero/Hero';
@@ -23,15 +24,16 @@ export default function Site({ lang }) {
         {tr(ui.skip, lang)}
       </a>
       <MotionRoot />
-      <OynaStage />
+      <Stage />
+      <Buyumlar />
       <Magnet />
       <Nav lang={lang} />
       <main id="main">
         <Hero lang={lang} />
         <Story lang={lang} />
-        <About lang={lang} />
         <Showcase lang={lang} />
         <Journey lang={lang} />
+        <About lang={lang} />
         <Work lang={lang} />
         <Skills lang={lang} />
         <Contact lang={lang} />

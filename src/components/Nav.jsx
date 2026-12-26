@@ -5,6 +5,7 @@ import { profile } from '@/content/profile';
 import { ui, LANGS, LANG_META } from '@/content/ui';
 import { tr } from '@/lib/i18n';
 import { getLenis } from '@/lib/motion';
+import Logo from './Logo';
 import styles from './Nav.module.css';
 
 const hasWork = ['experience', 'education', 'startups', 'ideas', 'bots', 'works'].some((k) => profile[k]?.length);
@@ -12,26 +13,19 @@ const hasWork = ['experience', 'education', 'startups', 'ideas', 'bots', 'works'
 export function navItems(lang) {
   return [
     { id: 'story', label: tr(ui.nav.story, lang) },
-    { id: 'about', label: tr(ui.nav.about, lang) },
     { id: 'toshkentgpt', label: tr(ui.nav.project, lang) },
+    { id: 'about', label: tr(ui.nav.about, lang) },
     hasWork ? { id: 'work', label: tr(ui.nav.work, lang) } : null,
     { id: 'contact', label: tr(ui.nav.contact, lang) },
   ].filter(Boolean);
 }
 
-export function Logo({ className }) {
-  return (
-    <span className={className}>
-      F<span className="accent">ʻ</span>
-    </span>
-  );
-}
-
 export default function Nav({ lang }) {
   const [hidden, setHidden] = useState(false);
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [tone, setTone] = useState('tun');
+  const [top, setTop] = useState(true);
   const btnRef = useRef(null);
   const panelRef = useRef(null);
   const items = navItems(lang);
@@ -39,9 +33,13 @@ export default function Nav({ lang }) {
   // Pastga skroll — menyu yashirinadi, yuqoriga — qaytadi.
   useEffect(() => {
     let last = window.scrollY;
+    const zones = Array.from(document.querySelectorAll('[data-tone]'));
     const onScroll = () => {
       const y = window.scrollY;
-      setSolid(y > 40);
+      setTop(y < window.innerHeight * 0.4);
+      // Menyu ostidagi boʻlim qorongʻimi yoki yorugʻmi — yozuv rangi shunga qarab almashadi
+      const under = zones.filter((z) => z.getBoundingClientRect().top <= 38).pop();
+      if (under) setTone(under.dataset.tone);
       if (Math.abs(y - last) > 6) {
         setHidden(y > last && y > 160);
         last = y;
@@ -94,7 +92,7 @@ export default function Nav({ lang }) {
   return (
     <header
       data-solid
-      className={`${styles.nav} ${hidden && !open ? styles.hidden : ''} ${solid ? styles.solid : ''} ${open ? styles.isOpen : ''}`}
+      className={`${styles.nav} ${tone === 'kun' && !open ? styles.kun : ''} ${top && !open ? styles.clear : ''} ${hidden && !open ? styles.hidden : ''} ${open ? styles.isOpen : ''}`}
     >
       <div className={`wrap ${styles.bar}`}>
         <a href={LANG_META[lang].path} className={styles.logoLink} aria-label={`${profile.name} — ${tr(ui.home, lang)}`}>

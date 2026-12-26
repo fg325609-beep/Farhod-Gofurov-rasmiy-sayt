@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { profile } from '@/content/profile';
 import { ui } from '@/content/ui';
 import { tr, formatDate } from '@/lib/i18n';
+import { gsap, finePointer, reducedMotion } from '@/lib/motion';
 import RevealText from '../RevealText';
 import Button, { ExternalIcon } from '../Button';
 import { SCREENS } from './Screens';
@@ -31,10 +32,11 @@ const KIND = (key) => (key === 'desktop' ? 'laptop' : 'phone');
 
 function Device({ kind, children, label }) {
   return (
-    <div className={`${styles.device} ${kind === 'laptop' ? styles.laptop : styles.phone}`} data-cursor={label}>
+    <div className={`${styles.device} ${kind === 'laptop' ? styles.laptop : styles.phone}`} data-cursor={label} data-telefon={kind}>
       <div className={styles.screen}>
         {children}
         <span className={styles.island} aria-hidden="true" />
+        <span className={styles.glass} aria-hidden="true" />
       </div>
       <span className={styles.base} aria-hidden="true" />
     </div>
@@ -44,6 +46,7 @@ function Device({ kind, children, label }) {
 export default function Showcase({ lang }) {
   const [active, setActive] = useState(0);
   const stepRefs = useRef([]);
+  const tiltRef = useRef(null);
   const wide = useWide();
 
   // Faol qadam: tepasi ekran oʻrtasidan yuqoriga chiqqan oxirgi qadam
@@ -72,6 +75,23 @@ export default function Showcase({ lang }) {
     };
   }, []);
 
+  // Qurilma sichqonchaga qarab ozgina egiladi.
+  useEffect(() => {
+    const el = tiltRef.current;
+    if (!el || !finePointer() || reducedMotion()) return undefined;
+    const rx = gsap.quickTo(el, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+    const ry = gsap.quickTo(el, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+    const move = (e) => {
+      ry((e.clientX / window.innerWidth - 0.62) * 22);
+      rx((0.5 - e.clientY / window.innerHeight) * 14);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', move);
+      gsap.killTweensOf(el);
+    };
+  }, []);
+
   const kind = KIND(F.steps[active].key);
   const meta = [
     { k: tr(ui.project.started, lang), v: formatDate(F.started, lang) },
@@ -81,11 +101,15 @@ export default function Showcase({ lang }) {
   ];
 
   return (
-    <section id="toshkentgpt" className={`section ${styles.showcase}`} data-solid aria-labelledby="tgpt-title">
-      <div className="wrap">
+    <section id="toshkentgpt" className={`section band t-tun ${styles.showcase}`} data-tone="tun" data-solid aria-labelledby="tgpt-title">
+      {/* Orqa fon — qorongʻi devor. Kabel telefonga ulangach, orqasidan nur yonadi. */}
+      <div className={styles.city} aria-hidden="true">
+        <div />
+      </div>
+      <div className={`wrap ${styles.front}`}>
         <header className={styles.head}>
           <div className={styles.badge} data-aos="zoom-in">
-            <Image src={F.logo} alt="" width={88} height={88} />
+            <Image src={F.logo} alt="" width={72} height={72} />
           </div>
           <RevealText as="h2" id="tgpt-title" className={`h2 ${styles.title}`} text={F.name} />
           <p className={`lead ${styles.lead}`} data-aos="fade-up" data-aos-delay="120">
@@ -127,17 +151,18 @@ export default function Showcase({ lang }) {
           </ul>
 
           <div className={styles.sticky} aria-hidden="true">
-            <div className={styles.glow} data-kind={kind} />
-            <Device kind={kind} label="ToshkentGPT">
-              {F.steps.map((step, i) => {
-                const Screen = SCREENS[step.key];
-                return (
-                  <div key={step.key} className={`${styles.layer} ${active === i ? styles.layerOn : ''}`}>
-                    <Screen active={wide && active === i} />
-                  </div>
-                );
-              })}
-            </Device>
+            <div ref={tiltRef} className={styles.tilt}>
+              <Device kind={kind} label="ToshkentGPT">
+                {F.steps.map((step, i) => {
+                  const Screen = SCREENS[step.key];
+                  return (
+                    <div key={step.key} className={`${styles.layer} ${active === i ? styles.layerOn : ''}`}>
+                      <Screen active={wide && active === i} />
+                    </div>
+                  );
+                })}
+              </Device>
+            </div>
             <ol className={styles.rail}>
               {F.steps.map((step, i) => (
                 <li key={step.key} className={active === i ? styles.railOn : ''} />

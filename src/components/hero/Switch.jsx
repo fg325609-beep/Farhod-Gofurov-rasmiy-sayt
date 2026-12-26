@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { ui } from '@/content/ui';
 import { tr } from '@/lib/i18n';
 import { stage } from '@/lib/oyna/stage';
+import { okina } from '../RevealText';
 import styles from './Switch.module.css';
 
 let audio = null;
@@ -26,7 +27,7 @@ function click(on) {
   } catch {}
 }
 
-export default function Switch({ lang }) {
+export default function Switch({ lang, className = '' }) {
   const on = useSyncExternalStore(
     stage.subscribe,
     () => stage.power,
@@ -35,23 +36,24 @@ export default function Switch({ lang }) {
   return (
     <button
       type="button"
-      className={`${styles.switch} ${on ? styles.on : ''}`}
+      className={`${styles.switch} ${on ? styles.on : ''} ${className}`}
       role="switch"
       aria-checked={on}
       aria-label={tr(ui.hero.lightLabel, lang)}
       onClick={() => {
         click(!on);
-        stage.chosen = true;
-        stage.setPower(!on);
+        stage.toggle();
       }}
     >
       <span className={styles.label} aria-hidden="true">
-        {tr(ui.hero.light, lang)}
+        <b>{okina(tr(on ? ui.hero.lightOff : ui.hero.lightOn, lang))}</b>
+        <span>{tr(ui.hero.lightHint, lang)}</span>
       </span>
       <span className={styles.plate} aria-hidden="true">
-        <span className={styles.rocker}>
-          <i />
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/sahna/kalit-0.webp" width={320} height={320} alt="" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/sahna/kalit-1.webp" width={320} height={320} alt="" />
       </span>
     </button>
   );

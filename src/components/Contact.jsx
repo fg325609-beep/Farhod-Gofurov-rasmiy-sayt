@@ -6,7 +6,7 @@ import { ui } from '@/content/ui';
 import { tr } from '@/lib/i18n';
 import { stage } from '@/lib/oyna/stage';
 import { ExternalIcon } from './Button';
-import ProximityText from './ProximityText';
+import RevealText from './RevealText';
 import { tashkentTime } from './Clock';
 import styles from './Contact.module.css';
 
@@ -48,7 +48,7 @@ export default function Contact({ lang }) {
     .map((k) => entry(k, profile.links[k], lang));
   const tg = profile.links.telegram;
 
-  // Hech kim yozmayotganda bino salomlashadi va Toshkent vaqtini koʻrsatadi.
+  // Hech kim yozmayotganda devor salomlashadi va Toshkent vaqtini koʻrsatadi.
   useEffect(() => {
     const set = () => stage.setIdle(ui.contact.idle[lang].map((x) => (x === '@time' ? tashkentTime() : x)));
     set();
@@ -62,18 +62,15 @@ export default function Contact({ lang }) {
   };
 
   return (
-    <section id="contact" className={styles.contact} aria-labelledby="contact-title">
-      <div className={styles.screen}>
+    <section id="contact" className={styles.contact} aria-labelledby="contact-title" data-tone="tun">
+      <div className={`sahna-ustida ${styles.screen}`}>
         <div className={styles.shade} aria-hidden="true" />
         <div className={`wrap ${styles.board}`}>
-          <h2 id="contact-title" className={styles.title}>
-            <ProximityText text={tr(ui.contact.title, lang)} rest={760} near={260} />
-          </h2>
+          <RevealText as="h2" id="contact-title" className="h2" text={tr(ui.contact.title, lang)} />
           <form
             className={styles.form}
             onSubmit={(e) => {
               e.preventDefault();
-              stage.wave();
               e.currentTarget.querySelector('input').blur();
             }}
           >

@@ -46,7 +46,7 @@ export function buildMetadata(lang) {
 }
 
 export const siteViewport = {
-  themeColor: '#0d1b52',
+  themeColor: '#0c1422',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,

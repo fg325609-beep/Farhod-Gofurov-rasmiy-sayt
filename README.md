@@ -1,12 +1,12 @@
 # Farhod Gʻofurov — shaxsiy sayt
 
-Frontend dasturchi va **ToshkentGPT** asoschisi Farhod Gʻofurovning shaxsiy sayti (portfolio), 2.0 versiya.
+Frontend dasturchi va **ToshkentGPT** asoschisi Farhod Gʻofurovning shaxsiy sayti (portfolio), 4.0 versiya.
 
-**Gʻoya — OYNA.** Farhod avval oyna romlari uchun xomashyo chiqargan, keyin uylarga tok tortgan, endi brauzer oynalarini quradi. Butun sayt shu yoʻlni bitta jonli 3D bino orqali aytib beradi.
+**Gʻoya — DERAZA.** Farhod avval oyna romlari uchun xomashyo chiqargan, keyin uylarga tok tortgan, endi brauzer oynalarini quradi. Bosh ekran — shom payti olingan suratdek: gʻisht devor, besh deraza va devordagi yonadigan ism. Kalit bosilsa, harflar yonadi, xonalarda chiroq yoqilib, tavaqalar birin-ketin ochiladi. Skroll qilinsa, kamera ishxona derazasiga yaqinlashadi va hikoya boshlanadi: deraza romi, lampochka, klaviatura va AI chip koʻz oldingizda qismlardan yigʻiladi. Hammasini bitta kabel bogʻlaydi — u oxirida ToshkentGPT ochilgan telefonga ulanadi va orqasidagi chiroqni yoqadi.
 Uch tilda: oʻzbekcha (`/`), inglizcha (`/en`), ruscha (`/ru`).
 
-**Stack:** Next.js 16 (App Router, statik sahifalar) · React 19 · WebGL2 (oʻz shaderi, 3D kutubxonasiz) · GSAP + ScrollTrigger · Lenis (silliq skroll) · CSS Modules.
-Shriftlar — Unbounded va Commissioner (oʻzgaruvchan, `@fontsource` orqali saytning oʻzida).
+**Stack:** Next.js 16 (App Router, statik sahifalar) · React 19 · oddiy canvas (video karta shart emas) · GSAP + ScrollTrigger · Lenis (silliq skroll) · CSS Modules.
+Shriftlar — Noto Serif Display (sarlavhalar) va Onest (matn): lotin va kirill, `@fontsource` orqali saytning oʻzida.
 
 ---
 
@@ -23,14 +23,13 @@ Barcha matnlar, havolalar, loyihalar va roʻyxatlar: **`src/content/profile.js`*
   - `bots` — Telegram botlar (`handle` yozilsa, `t.me/…` havolasi oʻzi yasaladi)
   - `works` — boshqa ishlar
 - `birthDate` — tugʻilgan sana (`'2006-01-24'`); saytda faqat yosh chiqadi va oʻzi yangilanadi.
-- `story` — bosh hikoya: Rom → Tok → Kod → AI matnlari.
+- `story` — bosh hikoya: Rom → Tok → Kod → AI matnlari. `notes` — buyum yonidagi ingichka izohlar.
 - `links` — Telegram, telefon, email, LinkedIn, Instagram, GitHub. `null` — koʻrsatilmaydi.
 - Menyu, tugmalar va sarlavhalar matni: `src/content/ui.js`.
 
 ### Rasmni almashtirish
 
-Rasm — `public/farhod.jpg`, oyna ichida atlas pardalar ortidan ochiladi. Yangisini shu nom bilan qoʻying (tik, kamida 1000×1250 px)
-va `src/content/profile.js` dagi `photo` qatorida `width`/`height` ni yangilang. `photo: null` boʻlsa, oʻrnida «Fʻ» belgisi turadi.
+`public/farhod.jpg` — «Men haqimda»dagi surat. Yangisini shu nom bilan qoʻysangiz kifoya; oʻlchami boshqacha boʻlsa, `src/content/profile.js` dagi `photo` qatorini ham yangilang.
 
 ---
 
@@ -59,39 +58,48 @@ Saytda hech qanday maxfiy kalit yoki token yoʻq — `.env` shart emas.
 ## Tuzilishi
 
 ```
+public/sahna/          suratlar: w/ — keng ekran, t/ — telefon
+    hero-off, hero-on  devor: chiroqsiz va chiroqli
+    hero-0 … hero-7    tavaqalar ochilishining 8 kadri
+    rom, tok, kod, ai  buyumlarning alohida suratga olingan qismlari (bitta varaqda)
+    kabel, vilka, mis  kabel, uning uchi va havodagi mis qirindilar
+    halo-0, halo-1     ToshkentGPT orqasidagi beton devor: chiroqsiz va chiroqli
+    devor-0, devor-1   «Aloqa»dagi gʻisht devor: qorongʻi va harf nuri tushgan
+    ish-1 … ish-3      «Ish tajribasi» surati (bitta stol, uch boʻlak)
+    soya               «Nimalar bilan ishlayman» foni
 src/
   app/                 sahifalar: (uz) → /, (intl)/[lang] → /en va /ru, 404, sitemap, robots
-    globals.css        ranglar, tipografiya, tugmalar, AOS animatsiyalari, kunduzgi (.day) mavzu
+    globals.css        ranglar (.t-tun — qorongʻi, .t-kun — yorugʻ), tipografiya, tugmalar, AOS animatsiyalari
   content/
     profile.js         ← BARCHA MAʼLUMOT
     ui.js              interfeys matnlari (3 til)
-  lib/oyna/            3D bino
-    shader.js          bino, xonalar, osmon, suvdagi aks (GLSL)
-    engine.js          kamera yoʻli, chiroqlar, sifatni moslash
-    patterns.js        naqshlar: atlas, panjara, toʻlqin, AI / ▶ / </> belgilari
-    font.js            5×7 pikselli shrift (lotin, kirill, oʻ/gʻ)
-    screens.js         oynalardagi 8 ta brauzer ekrani
-    stage.js           komponentlar va bino orasidagi «pult»
+  lib/oyna/
+    sahna.js           bosh ekran va «Aloqa» devori: chiroqlar, tavaqalar, kamera, yonadigan harflar
+    shots.js           bosh ekran suratlarining oʻlchami va derazalarning oʻrni
+    buyum.js           hikoyadagi buyumlar: qismlarni yigʻadi, kabelni tortadi, klaviatura va lampochka
+    parts.js           qismlarning varaqdagi oʻrni (skript yasagan, qoʻlda oʻzgartirilmaydi)
+    stage.js           komponentlar va sahna orasidagi «pult»
   components/
-    OynaStage          butun sahifa ortidagi canvas
-    hero/              ism, matn, chiroq kaliti
-    story/             Rom → Tok → Kod → AI va jonli kod paneli
+    Stage              butun sahifa ortidagi suratlar, skroll va sichqoncha
+    Buyumlar           hikoya ustidagi shaffof canvas (buyumlar va kabel)
+    hero/              matn va chiroq kaliti
+    story/             Rom → Tok → Kod → AI: yirik harflar, matn va izohlar
     showcase/          ToshkentGPT telefon/noutbuk ekranlari (toʻliq HTML/CSS)
     About, Journey, Work, Skills, Contact, Footer, Nav …
   lib/                 aos.js, motion.js, i18n.js, seo.js
 ```
 
-## Bino qanday ishlaydi
+## Sahna qanday ishlaydi
 
-- 3D model ham, surat ham yoʻq: har bir piksel uchun nur hisoblanadi. Har bir oynaning ichida haqiqiy chuqurlikdagi xona bor (gilam, parda, javon, noutbuk oldidagi odam).
-- 40×22 ta oyna — ekran pikseli. Shu sabab bino atlas naqshini, belgilarni va mehmon yozgan matnni koʻrsata oladi.
-- **Skroll:** rom perimetr boʻylab yigʻiladi → kabel koʻtarilib chiroqlar yonadi → oynalar brauzerga aylanadi → AI belgilari.
-- **Kod boʻlimida** rangli qiymatlar bosiladi va bino shu zahoti oʻzgaradi.
-- **Aloqada** yozilgan gap oynalarda yonadi, tugma uni Telegramʼga tayyor xabar qilib ochadi.
-- **Bosh ekrandagi kalit** binodagi chiroqlarni oʻchirib-yoqadi; sichqoncha yaqinlashgan oyna yonadi, bosilsa toʻlqin tarqaladi.
+- Hamma manzara va buyumlar oldindan tayyorlangan surat. Sayt ularni ustma-ust qoʻyadi va siljitadi. Hisob-kitob juda yengil, shuning uchun eski kompyuterda ham brauzer qotmaydi.
+- **Chiroq kaliti** bosh ekrandagi hammasini oʻchirib-yoqadi. Har bir derazani alohida bossa ham boʻladi.
+- **Tok:** lampochka yigʻilgach oʻzi yonadi, bosilsa oʻchadi.
+- **Kod:** klaviatura ishlaydi — tugma bosilsa (sichqoncha, barmoq yoki haqiqiy klaviatura), yozilgan soʻz orqadagi yirik harflarga chiqadi.
+- **Aloqada** yozilgan gap devorda yonadi, tugma uni Telegramʼga tayyor xabar qilib ochadi.
+- Birinchi surat JS yuklanmasdan ham koʻrinadi. Qolgan suratlar navbat bilan, keyin yuklanadi.
+- Sekin qurilmada aniqlik bir pogʻona pasayadi; sahna koʻrinmayotganda chizish toʻxtaydi.
+- «Kamroq harakat» yoqilgan boʻlsa animatsiyalar oʻchadi.
 
-## Tezlik va qulaylik
+## Suratlar
 
-- Sekin qurilmada sifat oʻzi pasayadi; bino koʻrinmayotganda chizish toʻxtaydi. `?sifat=yuqori` — avtomatik pasaytirishni oʻchiradi.
-- WebGL2 boʻlmasa — oʻrniga tayyor surat (`public/bino.jpg`) chiqadi.
-- «Kamroq harakat» yoqilgan boʻlsa animatsiyalar oʻchadi, hamma narsa darhol koʻrinadi. JS ishlamasa ham matn oʻqiladi.
+Suratlar shu sayt uchun Blender (Cycles) dasturida yasalgan. Gʻisht, beton, mebel va asboblarning skanerlangan modellari — [Poly Haven](https://polyhaven.com) (CC0, erkin litsenziya).

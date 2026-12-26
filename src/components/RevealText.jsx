@@ -1,11 +1,11 @@
 // Sarlavhani soʻzlarga boʻlib, har birini niqob ichidan koʻtaradi (AOS «words»).
 // Ekran oʻquvchilar toʻliq matnni yashirin nusxadan oʻqiydi.
 // oʻ, gʻ dagi «ʻ» yirik sarlavhada keyingi harfga tegib qolmasin.
-function okina(word) {
+export function okina(word) {
   return word.split('ʻ').flatMap((part, i) =>
     i
       ? [
-          <span key={i} style={{ marginInline: '0.02em 0.07em' }}>
+          <span key={i} style={{ marginInline: '0 0.04em' }}>
             ʻ
           </span>,
           part,

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { profile } from '@/content/profile';
 import { ui } from '@/content/ui';
 import { tr, period } from '@/lib/i18n';
@@ -39,7 +40,7 @@ function rows(kind, items, lang) {
   });
 }
 
-const GROUPS = ['experience', 'education', 'startups', 'ideas', 'bots', 'works'];
+const GROUPS = ['education', 'startups', 'ideas', 'bots', 'works'];
 
 export default function Work({ lang }) {
   const groups = GROUPS.filter((k) => profile[k]?.length || profile[`${k}Note`]).map((k) => ({
@@ -47,18 +48,43 @@ export default function Work({ lang }) {
     title: tr(ui.work[k], lang),
     rows: rows(k, profile[k], lang),
   }));
-  if (!groups.length) return null;
+  // Suratda uchta qurol toʻplami bor: koʻpi bilan oxirgi uch ish chiqadi.
+  const jobs = rows('experience', profile.experience || [], lang).slice(0, 3);
+  if (!groups.length && !jobs.length) return null;
 
   return (
-    <section id="work" className={`section day ${styles.work}`} data-solid aria-labelledby="work-title">
+    <section id="work" className={`band t-kun ${styles.work}`} data-tone="kun" data-solid aria-labelledby="work-title">
       <div className="wrap">
         <RevealText as="h2" id="work-title" className={`h2 ${styles.title}`} text={tr(ui.work.title, lang)} />
+      </div>
+
+      {jobs.length ? (
+        <section className={styles.jobs} aria-label={tr(ui.work.experience, lang)}>
+          {/* Uch ish — uch xil qurol: surat uch qismga boʻlingan, har biri oʻz ishi ustida turadi. */}
+          <ol className={styles.jobList}>
+            {jobs.map((j, i) => (
+              <li key={i} className={styles.job}>
+                <div className={styles.shot}>
+                  <Image src={`/sahna/ish-${i + 1}.jpg`} alt="" width={800} height={1000} sizes="(max-width: 760px) 100vw, 34vw" />
+                </div>
+                <div className={styles.jobText} data-aos="fade-up" data-aos-delay={i * 90}>
+                  <p className={styles.when}>{j.left}</p>
+                  <h3 className={styles.jobName}>{j.title}</h3>
+                  <p className={styles.org}>{j.sub}</p>
+                  <p className={styles.jobAbout}>{j.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      <div className="wrap">
         <div className={styles.groups}>
           {groups.map((g) => (
             <section key={g.k} className={styles.group} aria-label={g.title}>
               <h3 className={styles.groupTitle} data-aos="fade-up">
                 {g.title}
-                {g.rows.length ? <sup>{g.rows.length}</sup> : null}
               </h3>
               {g.rows.length ? null : (
                 <p className={styles.note} data-aos="fade-up">

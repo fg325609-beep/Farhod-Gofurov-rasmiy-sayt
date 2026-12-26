@@ -1,5 +1,6 @@
-import '@fontsource-variable/unbounded';
-import '@fontsource-variable/commissioner';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/noto-serif-display/standard.css';
+import '@fontsource-variable/noto-serif-display/standard-italic.css';
 import '../globals.css';
 import RootDocument from '@/components/RootDocument';
 import { buildMetadata, siteViewport } from '@/lib/seo';

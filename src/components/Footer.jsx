@@ -1,11 +1,10 @@
 'use client';
 
-import { profile } from '@/content/profile';
 import { ui } from '@/content/ui';
 import { tr } from '@/lib/i18n';
 import { scrollToTarget } from '@/lib/motion';
 import Clock from './Clock';
-import { Logo } from './Nav';
+import Logo from './Logo';
 import styles from './Footer.module.css';
 
 export default function Footer({ lang }) {
@@ -14,7 +13,7 @@ export default function Footer({ lang }) {
       <div className={`wrap ${styles.bar}`}>
         <Logo className={styles.logo} />
         <p className={styles.copy} suppressHydrationWarning>
-          © {new Date().getFullYear()} {tr(profile.nameLocal, lang)}
+          © {new Date().getFullYear()}
         </p>
         <p className={styles.time}>
           {tr(ui.footer.time, lang)} <Clock />

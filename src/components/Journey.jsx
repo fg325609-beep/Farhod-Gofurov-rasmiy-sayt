@@ -63,10 +63,10 @@ export default function Journey({ lang }) {
   if (!items?.length) return null;
 
   return (
-    <section id="journey" className={`section day ${styles.journey}`} data-solid aria-labelledby="journey-title">
+    <section id="journey" className={`section band t-tun ${styles.journey}`} data-tone="tun" data-solid aria-labelledby="journey-title">
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.head}>
-          <RevealText as="h2" id="journey-title" className="h2" text={tr(ui.journey.title, lang)} />
+          <RevealText as="h2" id="journey-title" className={`h2 ${styles.h}`} text={tr(ui.journey.title, lang)} />
           <p className="lead" data-aos="fade-up" data-aos-delay="120">
             {tr(ui.journey.lead, lang)}
           </p>

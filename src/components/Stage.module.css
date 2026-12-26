@@ -1,0 +1,52 @@
+.stage {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--tun);
+  pointer-events: none;
+}
+/* Ism menyu ostida, derazalar esa matn tepasida turadigan qilib joylanadi */
+.still {
+  --k: 0.625;
+  --name: 0.182;
+  --full: 100vh;
+  --h: max(calc(100vw * var(--k)), var(--full));
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * clamp(0px, var(--h) * var(--name) - var(--nav-h) - 4.5vh, var(--h) - var(--full)));
+  width: calc(var(--h) / var(--k));
+  height: var(--h);
+  max-width: none;
+  transform: translateX(-50%);
+}
+/* Sichqoncha bor joyda surat ozgina siljiydi — chetlari shunga yetadi */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .still {
+    transform: translateX(-50%) scale(1.014);
+  }
+}
+@supports (height: 100lvh) {
+  .still {
+    --full: 100lvh;
+  }
+}
+@media (max-aspect-ratio: 95/100) {
+  .still {
+    --k: 1.94444;
+    --name: 0.094;
+  }
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 0;
+}
+.on .canvas {
+  opacity: 1;
+}

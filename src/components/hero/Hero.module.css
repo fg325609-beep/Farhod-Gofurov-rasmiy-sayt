@@ -1,203 +1,150 @@
+/* 180svh: birinchi ekrandan keyin kamera ishxona derazasiga kirib boradi */
 .hero {
   position: relative;
   z-index: 1;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  overflow: hidden;
-  isolation: isolate;
+  height: 180vh;
+  height: 180svh;
+  overflow-x: clip;
 }
-
-/* Matn oʻqilishi uchun chap va past tomon qoraytiriladi; ortida — bino */
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(6, 12, 48, 0.62) 0%, rgba(6, 12, 48, 0.44) 26%, rgba(6, 12, 48, 0) 54%),
-    linear-gradient(180deg, rgba(6, 12, 48, 0.5) 0%, rgba(6, 12, 48, 0) 16%),
-    linear-gradient(0deg, rgba(6, 12, 48, 0.55) 0%, rgba(6, 12, 48, 0) 26%);
-}
-
-/* ---------- Ism ---------- */
-.inner {
+.first {
   position: relative;
-  min-width: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: calc(var(--nav-h) + 28px);
-  padding-bottom: 28px;
+  align-items: flex-end;
+  padding: 0 var(--pad) clamp(22px, 4.6vh, 52px);
 }
-.name {
-  min-width: 0;
-  width: 100%;
-  font-family: var(--font-display);
-  font-weight: 760;
-  font-size: var(--fit, clamp(3.25rem, 13vw, 12rem));
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  color: var(--ganch);
-  margin-left: -0.045em;
-}
-.line {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-}
-.line + .line {
-  margin-top: 0.02em;
-}
-.ch {
-  display: inline-block;
-  text-align: center;
-}
-.ch > span {
-  display: inline-block;
-  font-variation-settings: 'wght' 760;
-  will-change: transform;
-}
-.okina > span {
-  color: var(--zarhal);
-}
-
-/* ---------- Matn va tugmalar ---------- */
 .copy {
-  margin-top: clamp(28px, 5vh, 60px);
+  position: relative;
   display: grid;
-  gap: 18px;
-  max-width: 640px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 24px clamp(28px, 4vw, 64px);
+  width: 100%;
+  max-width: calc(var(--maxw) - 2 * var(--pad));
+  margin-inline: auto;
+}
+.text {
+  display: grid;
+  gap: 14px;
 }
 .role {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-lg);
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+  max-width: 24ch;
+  font-weight: 560;
+  font-size: clamp(1.5rem, 0.9rem + 1.75vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
 }
 .intro {
-  color: var(--ganch);
-  font-size: var(--fs-lg);
-  line-height: 1.5;
-  max-width: 44ch;
+  max-width: 58ch;
+  font-size: clamp(1rem, 0.92rem + 0.24vw, 1.125rem);
+  line-height: 1.52;
+  color: #d3dae4;
   text-wrap: pretty;
 }
 .ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-/* ---------- Pastki qator ---------- */
-.bottom {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  padding-bottom: 28px;
-  font-size: var(--fs-sm);
-  color: var(--ganch-2);
-}
-.place {
-  display: flex;
-  align-items: center;
   gap: 10px;
 }
-.live {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--firuza);
-  animation: pulse 2.6s ease-out infinite;
-}
-.time {
-  font-variant-numeric: tabular-nums;
-  color: var(--ganch);
-}
-/* ---------- Kirish animatsiyasi ---------- */
-:global(.motion-ok) .line {
-  clip-path: inset(-30% -25% 0 -25%);
-}
-:global(.motion-ok) .ch > span {
-  transform: translate3d(0, 115%, 0);
-  transition: transform 1.35s var(--ease-out);
-  transition-delay: calc(var(--i) * 46ms + 120ms);
-}
-:global(.motion-ok) .copy > *,
-:global(.motion-ok) .bottom > * {
+
+:global(.motion-ok) .copy > * {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 20px, 0);
   transition:
-    opacity 1s var(--ease-out),
-    transform 1.2s var(--ease-out);
+    opacity 1s ease 0.3s,
+    transform 1.2s var(--ease-out) 0.3s;
 }
-:global(.motion-ok) .copy > :nth-child(1) {
-  transition-delay: 700ms;
-}
-:global(.motion-ok) .copy > :nth-child(2) {
-  transition-delay: 820ms;
-}
-:global(.motion-ok) .copy > :nth-child(3) {
-  transition-delay: 940ms;
-}
-:global(.motion-ok) .bottom > * {
-  transition-delay: 1150ms;
-}
-.isIn .ch > span,
-:global(.aos-fallback) .ch > span {
-  transform: none;
-}
+:global(.motion-ok) .isIn .copy > *,
 .isIn .copy > *,
-.isIn .bottom > *,
-:global(.aos-fallback) .copy > *,
-:global(.aos-fallback) .bottom > * {
+:global(.aos-fallback) .copy > * {
   opacity: 1;
   transform: none;
 }
 
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(67, 209, 198, 0.55);
+@media (max-width: 1240px) and (min-aspect-ratio: 96/100) {
+  .copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 18px;
   }
-  70%,
-  100% {
-    box-shadow: 0 0 0 10px rgba(67, 209, 198, 0);
+  .ctas {
+    grid-row: 2;
+  }
+  .switch {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (min-aspect-ratio: 96/100) and (max-height: 760px) {
+  .role {
+    font-size: 1.625rem;
+  }
+  .text {
+    gap: 8px;
+  }
+  .intro {
+    font-size: 1rem;
+    line-height: 1.42;
   }
 }
 
-@media (max-width: 720px), (max-aspect-ratio: 1/1) {
-  .shade {
-    background:
-      linear-gradient(180deg, rgba(6, 12, 48, 0.55) 0%, rgba(6, 12, 48, 0) 14%),
-      linear-gradient(0deg, rgba(6, 12, 48, 0.95) 0%, rgba(6, 12, 48, 0.86) 34%, rgba(6, 12, 48, 0) 68%);
+/* Tik ekran */
+@media (max-aspect-ratio: 95/100) {
+  .first {
+    padding-bottom: clamp(16px, 2.6svh, 32px);
   }
-  .inner {
-    justify-content: flex-end;
-    padding-bottom: 18px;
+  /* Matn ostidagi soya matn bilan birga soʻnadi; pasti uzun — skrollda chet koʻrinmaydi */
+  .copy::before {
+    content: '';
+    position: absolute;
+    inset: -150px -100vw -44vh;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(8, 13, 23, 0) 0, rgba(8, 13, 23, 0.8) 210px, rgba(8, 13, 23, 0.94) 380px);
+    pointer-events: none;
   }
   .copy {
-    margin-top: 18px;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px 18px;
+    max-width: 640px;
   }
-  .bottom {
-    padding-bottom: 18px;
+  .text {
+    display: contents;
+  }
+  .role {
+    font-size: clamp(1.25rem, 5.6vw, 2.25rem);
+  }
+  .intro {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    line-height: 1.45;
+  }
+  .ctas {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-wrap: nowrap;
+  }
+  .ctas > * {
+    flex: 1 1 auto;
+    height: 50px;
+    padding-inline: 14px;
+  }
+  .switch {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
-
-@media (max-height: 760px) and (min-width: 721px) {
-  .inner {
-    padding-top: calc(var(--nav-h) + 4px);
-    padding-bottom: 12px;
+@media (max-aspect-ratio: 95/100) and (min-width: 600px) {
+  .ctas > * {
+    flex: 0 1 auto;
+    padding-inline: 28px;
   }
-  .copy {
-    margin-top: 18px;
-    gap: 10px;
-  }
-  .bottom {
-    padding-bottom: 16px;
+}
+/* Past telefonlarda qisqa matn «Yoʻlim» boʻlimiga qoladi */
+@media (max-aspect-ratio: 95/100) and (max-width: 599px) and (max-height: 740px) {
+  .intro {
+    display: none;
   }
 }

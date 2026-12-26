@@ -2,13 +2,11 @@ import { profile } from '@/content/profile';
 import { ui } from '@/content/ui';
 import { tr } from '@/lib/i18n';
 import RevealText from './RevealText';
-import Marquee from './Marquee';
 import styles from './Skills.module.css';
 
 export default function Skills({ lang }) {
   return (
-    <section id="skills" className={`section day sheet-end ${styles.skills}`} data-solid aria-labelledby="skills-title">
-      <Marquee words={profile.marquee} />
+    <section id="skills" className={`section band t-kun ${styles.skills}`} data-tone="kun" data-solid aria-labelledby="skills-title">
       <div className={`wrap ${styles.grid}`}>
         <RevealText as="h2" id="skills-title" className={`h2 ${styles.title}`} text={tr(ui.skills.title, lang)} />
         <div className={styles.groups}>

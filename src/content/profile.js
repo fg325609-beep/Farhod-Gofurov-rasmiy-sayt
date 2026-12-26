@@ -14,8 +14,7 @@ export const profile = {
   nameLocal: { uz: 'Farhod Gʻofurov', en: 'Farhod Gʻofurov', ru: 'Фарход Гафуров' },
   firstName: { uz: 'Farhod', en: 'Farhod', ru: 'Фарход' },
 
-  // RASM: `public/farhod.jpg`. Almashtirish uchun shu nomli yangi faylni qoʻying va
-  // oʻlchamini (width/height) yangilang. null boʻlsa, oʻrnida «Fʻ» belgisi chiqadi.
+  // RASM: public/farhod.jpg. Almashtirilsa, oʻlchamini ham shu yerda yangilang.
   photo: { src: '/farhod.jpg', width: 1098, height: 1371 },
 
   // Toʻliq ism («Men haqimda» boʻlimida).
@@ -40,12 +39,19 @@ export const profile = {
     ru: 'Сначала делал сырьё для оконных рам. Потом тянул электрику в новостройках. Теперь делаю окна в браузере и ИИ-агентов.',
   },
 
-  // «Oyna» hikoyasi: skroll bilan bino oʻzgaradi. Tartibi: rom → tok → kod → ai.
+  // Yoʻl hikoyasi: har boʻlimda bitta buyum qismlardan yigʻiladi. Tartibi: rom → tok → kod → ai.
+  // notes — buyum yonidagi izohlar: x, y — buyum markazidan (surat pikselida), l — chiziq uzunligi.
   story: [
     {
       key: 'rom',
       title: { uz: 'Rom', en: 'Frame', ru: 'Рама' },
       place: { uz: 'Birinchi ish: Imkon Plast', en: 'First job: Imkon Plast', ru: 'Первая работа: Imkon Plast' },
+      notes: [
+        { x: -372, y: -300, text: { uz: 'PVX profil', en: 'PVC profile', ru: 'ПВХ-профиль' } },
+        { x: 366, y: -190, text: { uz: 'shisha paket', en: 'glass unit', ru: 'стеклопакет' }, l: 90 },
+        { x: -372, y: 210, text: { uz: 'rezina zichlagich', en: 'rubber seal', ru: 'уплотнитель' }, l: 90 },
+        { x: 372, y: 70, text: { uz: 'tutqich', en: 'handle', ru: 'ручка' } },
+      ],
       text: {
         uz: 'Imkon Plast xususiy korxonasida oyna romlari uchun xomashyo ishlab chiqarardik. Oyna nimadan boshlanishini oʻsha yerda koʻrdim.',
         en: 'At Imkon Plast, a private company, we produced the raw material for window frames. That is where I saw what a window starts from.',
@@ -56,6 +62,12 @@ export const profile = {
       key: 'tok',
       title: { uz: 'Tok', en: 'Current', ru: 'Ток' },
       place: { uz: 'Qurilish: elektrik', en: 'Construction: electrician', ru: 'Стройка: электрик' },
+      notes: [
+        { x: 130, y: -470, text: { uz: 'patron', en: 'lamp holder', ru: 'патрон' } },
+        { x: -84, y: -190, text: { uz: 'sokol', en: 'screw base', ru: 'цоколь' }, l: 190 },
+        { x: 176, y: 130, text: { uz: 'volfram tola', en: 'tungsten filament', ru: 'вольфрамовая нить' }, l: 150 },
+      ],
+      hint: { uz: 'Lampochkani bosib koʻring', en: 'Try clicking the bulb', ru: 'Нажмите на лампочку' },
       text: {
         uz: 'Keyin qurilishga oʻtdim: koʻp qavatli uylarda elektrik boʻlib ishladim. Kabel yetib borgan joyda chiroq yonadi.',
         en: 'Then I moved to construction and worked as an electrician in apartment blocks. Where the cable reaches, the lights come on.',
@@ -66,16 +78,22 @@ export const profile = {
       key: 'kod',
       title: { uz: 'Kod', en: 'Code', ru: 'Код' },
       place: { uz: 'Oʻqish: IT Time Academy', en: 'Study: IT Time Academy', ru: 'Учёба: IT Time Academy' },
+      hint: { uz: 'Harflarni bosib, yozib koʻring', en: 'Press the keys and type something', ru: 'Нажимайте клавиши и пишите' },
       text: {
-        uz: 'IT Time Academyʼda frontendni oʻqidim. Endi oynalarni kod bilan quraman. Pastdagi qiymatlarni bosing, bino shu zahoti oʻzgaradi.',
-        en: 'I studied frontend at IT Time Academy. Now I build windows with code. Click the values below and the building changes at once.',
-        ru: 'Я изучил фронтенд в IT Time Academy. Теперь строю окна кодом. Нажмите на значения ниже, и дом сразу изменится.',
+        uz: 'IT Time Academyʼda frontendni oʻqidim. Endi oynalarni brauzerda, kod bilan quraman.',
+        en: 'I studied frontend at IT Time Academy. Now I build windows in the browser, with code.',
+        ru: 'Я изучил фронтенд в IT Time Academy. Теперь собираю окна в браузере, кодом.',
       },
     },
     {
       key: 'ai',
       title: { uz: 'AI', en: 'AI', ru: 'ИИ' },
       place: { uz: 'Hozir: AI agentlar', en: 'Now: AI agents', ru: 'Сейчас: ИИ-агенты' },
+      notes: [
+        { x: 440, y: -96, text: { uz: 'AI agentlar', en: 'AI agents', ru: 'ИИ-агенты' }, l: 80 },
+        { x: -440, y: 10, text: { uz: 'AI montaj', en: 'AI video editing', ru: 'ИИ-монтаж' }, l: 80 },
+        { x: 560, y: 150, text: { uz: 'vibe coding', en: 'vibe coding', ru: 'вайб-кодинг' } },
+      ],
       text: {
         uz: 'Hozir franshiza yoʻnalishida ishlayman: AI agentlar quraman, AI bilan video montaj va vibe coding qilaman.',
         en: 'Today I work in franchising: I build AI agents, edit video with AI and do vibe coding.',
@@ -375,7 +393,7 @@ export const profile = {
   skills: [
     {
       group: { uz: 'Frontend', en: 'Frontend', ru: 'Фронтенд' },
-      items: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'WebGL'],
+      items: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'],
     },
     {
       group: { uz: 'Interfeys', en: 'Interface', ru: 'Интерфейс' },
@@ -401,7 +419,4 @@ export const profile = {
     },
     { group: { uz: 'Platformalar', en: 'Platforms', ru: 'Платформы' }, items: ['Telegram Bot API', 'Electron', 'GitHub'] },
   ],
-
-  // Pastdagi harakatlanuvchi lenta uchun soʻzlar.
-  marquee: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'WebGL', 'AI agent', 'Vibe coding', 'Gemini', 'Telegram'],
 };

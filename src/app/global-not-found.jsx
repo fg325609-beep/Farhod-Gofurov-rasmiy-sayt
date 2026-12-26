@@ -1,5 +1,6 @@
-import '@fontsource-variable/unbounded';
-import '@fontsource-variable/commissioner';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/noto-serif-display/standard.css';
+import '@fontsource-variable/noto-serif-display/standard-italic.css';
 import './globals.css';
 import Link from 'next/link';
 import styles from './not-found.module.css';
@@ -17,7 +18,7 @@ export default function GlobalNotFound() {
       <body>
         <main className={styles.page}>
           <p className={styles.code} aria-hidden="true">
-            4<span className="accent">ʻ</span>04
+            404
           </p>
           <h1 className={styles.title}>Bunday sahifa yoʻq</h1>
           <p className={styles.sub} lang="en">

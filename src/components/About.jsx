@@ -22,40 +22,24 @@ export default function About({ lang }) {
   ].filter(Boolean);
 
   return (
-    <section id="about" className={`section day sheet ${styles.about}`} aria-labelledby="about-title" data-solid>
+    <section id="about" className={`section band t-kun ${styles.about}`} data-tone="kun" aria-labelledby="about-title" data-solid>
       <div className={`wrap ${styles.grid}`}>
-        {/* Rasm — oyna ichida: ekranga kirganda atlas pardalar ochiladi. */}
-        <figure className={styles.window} data-aos="window">
-          <div className={styles.frame}>
-            <div className={styles.view}>
-              {profile.photo ? (
-                <Image
-                  className={styles.photo}
-                  src={profile.photo.src}
-                  alt={tr(ui.about.photoAlt, lang)}
-                  width={profile.photo.width}
-                  height={profile.photo.height}
-                  sizes="(max-width: 900px) 90vw, 40vw"
-                />
-              ) : (
-                <span className={styles.mono} aria-hidden="true">
-                  F<i>ʻ</i>
-                </span>
-              )}
-              <span className={`${styles.curtain} ${styles.left}`} aria-hidden="true" />
-              <span className={`${styles.curtain} ${styles.right}`} aria-hidden="true" />
-              <span className={styles.glare} aria-hidden="true" />
-            </div>
+        <figure className={styles.photo} data-aos="clip-up">
+          <div>
+            <Image
+              src={profile.photo.src}
+              alt={tr(ui.about.photoAlt, lang)}
+              width={profile.photo.width}
+              height={profile.photo.height}
+              sizes="(max-width: 900px) 92vw, 40vw"
+            />
           </div>
-          <span className={styles.sill} aria-hidden="true" />
-          {!profile.photo ? <figcaption className="sr-only">{profile.name}</figcaption> : null}
         </figure>
 
         <div className={styles.body}>
           <RevealText as="h2" id="about-title" className="h2" text={tr(ui.about.title, lang)} />
           <Statement text={tr(profile.statement, lang)} className={styles.statement} />
         </div>
-
         <dl className={styles.facts}>
           {facts.map((f, i) => (
             <div key={i} className={styles.fact} data-aos="fade-up" data-aos-delay={(i % 3) * 90}>

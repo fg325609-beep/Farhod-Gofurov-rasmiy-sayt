@@ -38,19 +38,18 @@ export const ui = {
     ctaWork: { uz: 'Ishlarimni koʻrish', en: 'See my work', ru: 'Смотреть работы' },
     ctaContact: { uz: 'Bogʻlanish', en: 'Get in touch', ru: 'Связаться' },
     scroll: { uz: 'Pastga aylantiring', en: 'Scroll down', ru: 'Листайте вниз' },
-    light: { uz: 'Chiroq', en: 'Lights', ru: 'Свет' },
+    lightOn: { uz: 'Chiroqni yoqing', en: 'Turn the lights on', ru: 'Включите свет' },
+    lightOff: { uz: 'Chiroqni oʻchiring', en: 'Turn the lights off', ru: 'Выключите свет' },
+    lightHint: { uz: 'Oynalarni ham bosib koʻring', en: 'Try clicking the windows too', ru: 'Нажмите и на окна' },
     lightLabel: {
-      uz: 'Binodagi chiroqlarni yoqish yoki oʻchirish',
-      en: 'Turn the lights in the building on or off',
+      uz: 'Uydagi chiroqlarni yoqish yoki oʻchirish',
+      en: 'Turn the lights in the house on or off',
       ru: 'Включить или выключить свет в доме',
     },
   },
 
   story: {
     title: { uz: 'Oynadan oynaga', en: 'From window to window', ru: 'От окна к окну' },
-    change: { uz: 'oʻzgartirish', en: 'change', ru: 'изменить' },
-    run: { uz: 'Toʻlqin yuborish', en: 'Send a wave', ru: 'Запустить волну' },
-    hint: { uz: 'Rangli qiymatlar bosiladi', en: 'Coloured values are clickable', ru: 'Цветные значения можно нажимать' },
   },
 
   about: {
@@ -109,11 +108,11 @@ export const ui = {
       en: 'Got a collaboration, a job offer or a new idea? Write to me.',
       ru: 'Есть идея, предложение о работе или сотрудничестве? Напишите мне.',
     },
-    board: { uz: 'Binoga yozing', en: 'Write on the building', ru: 'Напишите на доме' },
+    board: { uz: 'Devorga yozing', en: 'Write on the wall', ru: 'Напишите на стене' },
     boardHint: {
-      uz: 'Yozganingiz oynalarda yonadi. Yoqsa, shu gapni menga yuboring.',
-      en: 'Your words light up in the windows. If you like them, send them to me.',
-      ru: 'Ваши слова загорятся в окнах. Понравится — отправьте их мне.',
+      uz: 'Yozganingiz devorda yonadi. Yoqsa, shu gapni menga yuboring.',
+      en: 'Your words light up on the wall. If you like them, send them to me.',
+      ru: 'Ваши слова загорятся на стене. Понравится — отправьте их мне.',
     },
     placeholder: { uz: 'Masalan: Salom, Farhod!', en: 'For example: Hi Farhod!', ru: 'Например: Привет, Фарход!' },
     send: { uz: 'Telegramda yuborish', en: 'Send on Telegram', ru: 'Отправить в Telegram' },

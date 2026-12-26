@@ -4,89 +4,108 @@ import { useEffect, useRef, useState } from 'react';
 import { profile } from '@/content/profile';
 import { ui } from '@/content/ui';
 import { tr } from '@/lib/i18n';
-import { scrollToY } from '@/lib/motion';
-import LiveCode from './LiveCode';
+import { stage } from '@/lib/oyna/stage';
 import styles from './Story.module.css';
 
 const S = profile.story;
+const TONE = { rom: 'kun', tok: 'tun', kod: 'kun', ai: 'tun' };
 
-// Rom → Tok → Kod → AI. Matn yopishib turadi, ortidagi bino esa skroll
-// bilan oʻzgaradi (sahnalar: src/lib/oyna/engine.js).
+// Rom → Tok → Kod → AI. Har boʻlimda uch qavat: orqada yirik harflar, oʻrtada buyum
+// (Buyumlar.jsx canvasi), oldinda matn va izohlar. Qavatlar alohida yopishadi —
+// shunda buyum harflarning oldida, matnning orqasida turadi.
 export default function Story({ lang }) {
-  const rootRef = useRef(null);
-  const railRef = useRef(null);
-  const [active, setActive] = useState(0);
+  const kodRef = useRef(null);
+  const [typed, setTyped] = useState('');
 
   useEffect(() => {
-    const root = rootRef.current;
-    const bars = Array.from(railRef.current.querySelectorAll('[data-bar]'));
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = root.getBoundingClientRect();
-      const q = Math.min(3.999, Math.max(0, (-r.top / Math.max(1, r.height - window.innerHeight)) * S.length));
-      setActive(Math.min(S.length - 1, Math.floor(q + 0.04)));
-      bars.forEach((b, i) => {
-        b.style.transform = `scaleX(${Math.min(1, Math.max(0, q - i)).toFixed(4)})`;
-      });
+    stage.typing = typed.length > 0;
+  }, [typed]);
+
+  // Klaviatura sahnasi ekranda boʻlsa, yozilgan harflar orqadagi yirik yozuvga chiqadi.
+  useEffect(() => {
+    const art = kodRef.current;
+    let timer = 0;
+    const live = () => {
+      const r = art.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.4 && r.bottom > window.innerHeight * 0.6;
     };
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+    const put = (ch) => {
+      setTyped((t) => (ch === 'Backspace' ? t.slice(0, -1) : (t + ch).slice(-7)));
+      clearTimeout(timer);
+      timer = setTimeout(() => setTyped(''), 4200);
     };
-    update();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
+    let own = false;
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea') || !live()) return;
+      own = true;
+      stage.press(e.code);
+      own = false;
+      if (e.key === 'Backspace') put('Backspace');
+      else if (/^[\p{L}\p{N}]$/u.test(e.key)) put(e.key);
+    };
+    const off = stage.onKey((code) => {
+      if (own) return;
+      if (code === 'Backspace') put('Backspace');
+      else if (/^(Key|Digit)/.test(code)) put(code.slice(-1));
+    });
+    window.addEventListener('keydown', onKey);
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', on);
-      window.removeEventListener('resize', on);
+      clearTimeout(timer);
+      off();
+      window.removeEventListener('keydown', onKey);
     };
   }, []);
 
-  const goTo = (i) => {
-    const root = rootRef.current;
-    const top = root.getBoundingClientRect().top + window.scrollY;
-    scrollToY(top + ((root.offsetHeight - window.innerHeight) * (i + 0.8)) / S.length);
-  };
-
   return (
-    <section ref={rootRef} id="story" className={styles.story} aria-labelledby="story-title">
+    <section id="story" aria-labelledby="story-title">
+      <noscript>
+        <style>{'[data-sahna]{height:100vh!important}'}</style>
+      </noscript>
       <h2 id="story-title" className="sr-only">
         {tr(ui.story.title, lang)}
       </h2>
-      <div className={styles.sticky}>
-        <div className={styles.shade} aria-hidden="true" />
-        <div className={`wrap ${styles.frame}`}>
-          <ol className={styles.chapters}>
-            {S.map((c, i) => (
-              <li key={c.key} className={`${styles.chapter} ${c.key === 'kod' ? styles.withCode : ''} ${active === i ? styles.on : ''}`}>
-                <h3 className={styles.title}>
-                  <span className="sr-only">{tr(c.title, lang)}</span>
-                  {Array.from(tr(c.title, lang)).map((ch, k) => (
-                    <span key={k} className={styles.ch} aria-hidden="true">
-                      <span style={{ '--k': k }}>{ch}</span>
-                    </span>
-                  ))}
-                </h3>
+      {S.map((c) => {
+        const title = tr(c.title, lang);
+        const big = c.key === 'kod' && typed ? typed : title;
+        return (
+          <article
+            key={c.key}
+            ref={c.key === 'kod' ? kodRef : undefined}
+            className={`t-${TONE[c.key]} ${styles.scene} ${styles[c.key] || ''}`}
+            data-sahna={c.key}
+            data-tone={TONE[c.key]}
+            data-tomon={TONE[c.key] === 'kun' ? 'ong' : 'chap'}
+          >
+            <div className={styles.back} aria-hidden="true">
+              <p
+                className={`${styles.giant} ${c.key === 'kod' && typed ? styles.typed : ''}`}
+                style={{ '--n': Math.max(3, Array.from(big).length) }}
+              >
+                {big}
+              </p>
+            </div>
+            <div className={styles.front} data-old>
+              <ul className={styles.notes} aria-hidden="true">
+                {(c.notes || []).map((n, i) => (
+                  <li
+                    key={i}
+                    className={n.x < 0 ? styles.left : styles.right}
+                    style={{ '--x': n.x, '--y': n.y, '--l': n.l || 70, '--i': i }}
+                  >
+                    {tr(n.text, lang)}
+                  </li>
+                ))}
+              </ul>
+              <div className={styles.copy}>
+                <h3 className="sr-only">{title}</h3>
+                <p className={styles.place}>{tr(c.place, lang)}</p>
                 <p className={styles.text}>{tr(c.text, lang)}</p>
-                {c.key === 'kod' ? <LiveCode lang={lang} active={active === i} onReach={() => active !== i && goTo(i)} /> : null}
-              </li>
-            ))}
-          </ol>
-          <ol ref={railRef} className={styles.rail}>
-            {S.map((c, i) => (
-              <li key={c.key}>
-                <button type="button" onClick={() => goTo(i)} aria-current={active === i ? 'step' : undefined}>
-                  <span className={styles.bar} aria-hidden="true">
-                    <span data-bar />
-                  </span>
-                  <span className={styles.place}>{tr(c.place, lang)}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+                {c.hint ? <p className={styles.hint}>{tr(c.hint, lang)}</p> : null}
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </section>
   );
 }
