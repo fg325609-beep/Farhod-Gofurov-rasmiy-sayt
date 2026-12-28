@@ -3,9 +3,10 @@ export const LANGS = ['uz', 'en', 'ru'];
 export const DEFAULT_LANG = 'uz';
 
 export const LANG_META = {
-  uz: { label: 'Oʻzbekcha', short: 'UZ', path: '/', locale: 'uz_UZ' },
-  en: { label: 'English', short: 'EN', path: '/en', locale: 'en_US' },
-  ru: { label: 'Русский', short: 'RU', path: '/ru', locale: 'ru_RU' },
+  // path — bosh sahifa, ish — «Ishlarim» sahifasi
+  uz: { label: 'Oʻzbekcha', short: 'UZ', path: '/', ish: '/ishlarim', locale: 'uz_UZ' },
+  en: { label: 'English', short: 'EN', path: '/en', ish: '/en/work', locale: 'en_US' },
+  ru: { label: 'Русский', short: 'RU', path: '/ru', ish: '/ru/work', locale: 'ru_RU' },
 };
 
 export const ui = {
@@ -14,6 +15,16 @@ export const ui = {
       uz: 'Farhod Gʻofurov — frontend dasturchi, ToshkentGPT asoschisi',
       en: 'Farhod Gʻofurov — frontend developer, founder of ToshkentGPT',
       ru: 'Фарход Гафуров — фронтенд-разработчик, основатель ToshkentGPT',
+    },
+    ishTitle: {
+      uz: 'ToshkentGPT — sinab koʻring va oʻrnating | Farhod Gʻofurov',
+      en: 'ToshkentGPT — try it and install it | Farhod Gʻofurov',
+      ru: 'ToshkentGPT — попробуйте и установите | Фарход Гафуров',
+    },
+    ishDescription: {
+      uz: 'Farhod Gʻofurov qurgan AI yordamchi: jonli namuna, Windows, macOS, Linux, Android va iPhoneʼga oʻrnatish, birinchi commitʼdan 3.0 gacha boʻlgan kundalik.',
+      en: 'The AI assistant built by Farhod Gʻofurov: a live sample, installation for Windows, macOS, Linux, Android and iPhone, and the log from the first commit to 3.0.',
+      ru: 'ИИ-ассистент Фархода Гафурова: живой пример, установка на Windows, macOS, Linux, Android и iPhone, дневник от первого коммита до версии 3.0.',
     },
     description: {
       uz: 'Farhod Gʻofurov — frontend dasturchi, AI agentlar quradi, ToshkentGPT asoschisi. Oyna romlaridan brauzer oynalarigacha boʻlgan yoʻli, loyihalari va aloqa.',
@@ -26,13 +37,18 @@ export const ui = {
     story: { uz: 'Yoʻlim', en: 'My road', ru: 'Мой путь' },
     about: { uz: 'Haqimda', en: 'About', ru: 'Обо мне' },
     project: { uz: 'ToshkentGPT', en: 'ToshkentGPT', ru: 'ToshkentGPT' },
-    work: { uz: 'Ishlar', en: 'Work', ru: 'Работы' },
+    work: { uz: 'Tajriba', en: 'Experience', ru: 'Опыт' },
+    page: { uz: 'Ishlarim', en: 'My work', ru: 'Мои работы' },
+    demo: { uz: 'Sinab koʻrish', en: 'Try it', ru: 'Попробовать' },
+    install: { uz: 'Oʻrnatish', en: 'Install', ru: 'Установить' },
+    log: { uz: 'Kundalik', en: 'Log', ru: 'Дневник' },
     contact: { uz: 'Aloqa', en: 'Contact', ru: 'Контакты' },
   },
   menu: { uz: 'Menyu', en: 'Menu', ru: 'Меню' },
   close: { uz: 'Yopish', en: 'Close', ru: 'Закрыть' },
   language: { uz: 'Til', en: 'Language', ru: 'Язык' },
   home: { uz: 'Bosh sahifa', en: 'Home', ru: 'Главная' },
+  sound: { uz: 'Tovush', en: 'Sound', ru: 'Звук' },
 
   hero: {
     ctaWork: { uz: 'Ishlarimni koʻrish', en: 'See my work', ru: 'Смотреть работы' },
@@ -63,6 +79,7 @@ export const ui = {
     ageValue: { uz: '{n} yosh', en: '{n} years old', ru: '{n}' },
     education: { uz: 'Taʼlim', en: 'Education', ru: 'Образование' },
     photoAlt: { uz: 'Farhod Gʻofurov surati', en: 'Portrait of Farhod Gʻofurov', ru: 'Фото Фархода Гафурова' },
+    how: { uz: 'Qanday ishlayman', en: 'How I work', ru: 'Как я работаю' },
   },
 
   project: {
@@ -72,6 +89,7 @@ export const ui = {
     role: { uz: 'Mening rolim', en: 'My role', ru: 'Моя роль' },
     stack: { uz: 'Nimalar bilan qurilgan', en: 'Built with', ru: 'На чём построен' },
     open: { uz: 'toshkentgpt.uz saytini ochish', en: 'Open toshkentgpt.uz', ru: 'Открыть toshkentgpt.uz' },
+    page: { uz: 'Sinab koʻrish va oʻrnatish', en: 'Try it and install it', ru: 'Попробовать и установить' },
     stepOf: { uz: '{i} / {n}', en: '{i} / {n}', ru: '{i} / {n}' },
   },
 
@@ -99,6 +117,7 @@ export const ui = {
 
   skills: {
     title: { uz: 'Nimalar bilan ishlayman', en: 'What I work with', ru: 'С чем я работаю' },
+    hint: { uz: 'Tugmalarni ushlab, otib koʻring', en: 'Grab a key and throw it', ru: 'Возьмите клавишу и бросьте' },
   },
 
   contact: {

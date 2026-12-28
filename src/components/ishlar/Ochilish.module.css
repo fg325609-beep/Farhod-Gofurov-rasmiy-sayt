@@ -1,0 +1,253 @@
+.och {
+  --bg: #0c1422;
+}
+.kir {
+  height: 495vh;
+  height: 495svh;
+}
+.sahna {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.kir .sahna {
+  position: sticky;
+  top: 0;
+}
+/* Orqadan tushgan iliq nur: noutbuk shu nur oldida turadi */
+.sahna::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(46% 52% at 44% 46%, rgba(255, 164, 84, 0.3), rgba(255, 140, 60, 0.1) 46%, transparent 76%),
+    radial-gradient(60% 70% at 88% 70%, rgba(47, 158, 150, 0.16), transparent 70%);
+}
+.giant {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 47%;
+  display: flex;
+  justify-content: center;
+  margin-top: -0.66em;
+  font-family: var(--serif);
+  font-variation-settings:
+    'wght' 560,
+    'wdth' 74;
+  font-size: 19.4vw;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: #ffe6c6;
+}
+.canvas,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.poster {
+  object-fit: contain;
+}
+.jonli .poster,
+:global(.motion-ok) .poster {
+  visibility: hidden;
+}
+:global(.motion-ok.aos-fallback) .och:not(.jonli) .poster {
+  visibility: visible;
+}
+
+/* ---------- Matn ---------- */
+.copy {
+  position: absolute;
+  z-index: 2;
+  left: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
+  right: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
+  bottom: clamp(22px, 4.6vh, 52px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 60px;
+}
+.copy > div:first-child > p {
+  max-width: 54ch;
+  color: #dfe5ee;
+}
+.name {
+  margin: 0 0 0.24em;
+  font-family: var(--serif);
+  font-variation-settings:
+    'wght' 580,
+    'wdth' 82;
+  font-size: clamp(2.125rem, 1.3rem + 1.9vw, 3.5rem);
+  font-weight: inherit;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ctas {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sahna::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(180deg, rgba(8, 13, 23, 0), rgba(8, 13, 23, 0.86) 78%);
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.ichkarida .sahna::after {
+  opacity: 0;
+}
+.hint {
+  display: none;
+}
+@media (min-width: 1240px) {
+  /* Oʻrtadagi belgi bilan matn bir-biriga tegmasligi uchun */
+  .kir .copy > div:first-child > p {
+    max-width: calc(min(50vw, var(--maxw) / 2) - var(--pad) - 104px);
+  }
+  .kir .hint {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    font-size: var(--fs-sm);
+    line-height: 1;
+    white-space: nowrap;
+    color: #cfd6e0;
+  }
+  .hint::after {
+    content: '';
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(180deg, var(--chiroq), rgba(255, 190, 120, 0));
+    transform-origin: 50% 0;
+    animation: tush 2.2s var(--ease-in-out) infinite;
+  }
+}
+@keyframes tush {
+  0% {
+    transform: scaleY(0);
+  }
+  60%,
+  100% {
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Ekran ichi ---------- */
+.board {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.28s ease,
+    visibility 0s 0.28s;
+}
+/* Namuna toʻliq sigʻib turganda chetlari ham ilova rangida */
+.chet {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(90deg, #121214 var(--yon, 50%), #0a0a0b var(--yon, 50%));
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.ichkarida .board,
+.ichkarida .chet {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s ease;
+}
+.langar {
+  position: absolute;
+  top: 236vh;
+  top: 236svh;
+}
+
+/* ---------- Alohida boʻlim (tik ekran yoki kamroq harakat) ---------- */
+.sinov {
+  background: #0a0a0b;
+}
+.taxta {
+  width: 1px;
+  transform: scale(var(--z, 1));
+  transform-origin: 0 0;
+}
+.keng {
+  height: 62.5vw;
+  overflow: hidden;
+}
+.tel {
+  height: 100vh;
+  height: 100svh;
+  max-height: 940px;
+  overflow: hidden;
+}
+
+@media (max-width: 1099px), (max-aspect-ratio: 5/4) {
+  .giant {
+    top: calc(var(--nav-h) + 2vh);
+    margin-top: 0;
+    flex-direction: column;
+    align-items: center;
+    font-size: min(27.5vw, 21vh);
+    line-height: 0.86;
+  }
+  .copy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Tik ekranda yirik yozuv toʻliq oʻqiladi, ism ikkinchi marta koʻrinmaydi */
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ctas {
+    width: 100%;
+  }
+}
+@media (max-width: 599px) {
+  .ctas > * {
+    flex: 1 1 auto;
+    height: 50px;
+    padding-inline: 14px;
+  }
+}
+/* Planshet: namuna telefon enida, oʻrtada */
+@media (min-width: 640px) {
+  .tel {
+    width: 440px;
+    height: 880px;
+    margin: 0 auto;
+    border-radius: 44px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .sinov:has(.tel) {
+    padding-block: 80px;
+  }
+}

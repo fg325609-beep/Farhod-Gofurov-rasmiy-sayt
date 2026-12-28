@@ -1,0 +1,573 @@
+/* Chizma pikselida: .w — 1440×900, .m — 402 × var(--bh). Ranglar mahsulotniki. */
+.app {
+  --bg: #0a0a0b;
+  --s1: #141416;
+  --s2: #1c1c1f;
+  --br: rgba(255, 255, 255, 0.09);
+  --t1: #f3f4f6;
+  --t2: #c9ced6;
+  --t3: #8b93a0;
+  --gold: #e4a93b;
+  --teal: #2f9e96;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--t1);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+.w {
+  width: 1440px;
+  height: 900px;
+}
+.m {
+  width: 402px;
+  height: var(--bh, 800px);
+}
+.app button {
+  -webkit-tap-highlight-color: transparent;
+}
+.start {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+.m .start {
+  -webkit-mask-image: linear-gradient(#000 200px, transparent 330px);
+  mask-image: linear-gradient(#000 200px, transparent 330px);
+  clip-path: inset(0 0 calc(100% - 262px) 0);
+}
+
+/* ---------- Chap ustun: suhbatlar ---------- */
+.side {
+  position: absolute;
+  left: 0;
+  top: 150px;
+  width: 270px;
+  height: 302px;
+  padding: 0 12px;
+  background: #121214;
+  display: grid;
+  align-content: start;
+  font-size: 13px;
+  font-weight: 500;
+}
+.side p {
+  height: 24px;
+  padding: 3px 4px 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+.side p:not(:first-child) {
+  margin-top: 10px;
+}
+.side button,
+.side > span {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 36px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.2s ease;
+}
+.side > span {
+  color: #a4a9b2;
+}
+.side button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.side .sideOn {
+  background: #2a2a2c;
+}
+
+/* ---------- Chat / Code ---------- */
+.mode {
+  position: absolute;
+  left: 770px;
+  top: 13px;
+  width: 173px;
+  height: 38px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--br);
+  background: #161618;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 13px;
+  font-weight: 650;
+  color: #c3c8d0;
+}
+.mode::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: linear-gradient(100deg, #f2c35c, #e4a93b);
+  box-shadow: 0 4px 18px rgba(228, 169, 59, 0.35);
+  transition: transform 0.5s var(--ease-out);
+}
+.modeCode::before {
+  transform: translateX(100%);
+}
+.mode span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: color 0.4s ease;
+}
+.mode span:first-child,
+.modeCode span:last-child {
+  color: #1a1204;
+}
+.modeCode span:first-child {
+  color: #c3c8d0;
+}
+.m .mode {
+  left: 115px;
+  top: 11px;
+}
+
+/* ---------- Suhbat oynasi ---------- */
+.panel {
+  position: absolute;
+  left: 272px;
+  right: 0;
+  top: 65px;
+  bottom: 0;
+  background:
+    radial-gradient(60% 50% at 8% 0%, rgba(228, 169, 59, 0.07), transparent 70%),
+    radial-gradient(60% 60% at 100% 10%, rgba(47, 158, 150, 0.08), transparent 70%), var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0.4s;
+}
+.panelOn {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+.talk {
+  position: absolute;
+  left: 200px;
+  right: 200px;
+  top: 0;
+  bottom: 150px;
+}
+.split .talk {
+  left: 36px;
+  right: auto;
+  bottom: 168px;
+  width: 430px;
+}
+.thread {
+  height: 100%;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 0 18px;
+  overscroll-behavior: auto;
+}
+.thread::-webkit-scrollbar {
+  display: none;
+}
+.me {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 11px 17px;
+  border-radius: 20px;
+  border: 1px solid var(--br);
+  background: var(--s2);
+  animation: kir 0.5s var(--ease-out) both;
+}
+.ai {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  animation: kir 0.5s var(--ease-out) both;
+}
+.ai > img {
+  border-radius: 50%;
+}
+.ai > div {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+@keyframes kir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.thinking {
+  padding-top: 3px;
+  background: linear-gradient(90deg, #6b7280 25%, #f3f4f6 50%, #6b7280 75%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: yaltir 1.3s linear infinite;
+}
+@keyframes yaltir {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.think {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border-left: 2px solid var(--gold);
+  background: var(--s1);
+  font-size: 13px;
+  color: var(--t2);
+}
+.think[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.why {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  font-size: 13.5px;
+  color: var(--t3);
+}
+.say {
+  min-height: 1.5em;
+}
+.list {
+  display: grid;
+  gap: 9px;
+  padding-left: 20px;
+  list-style: decimal;
+  color: #dfe3e8;
+}
+.list b {
+  color: #fff;
+}
+.chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 169, 59, 0.5);
+  color: #ffd88f;
+  font-size: 14px;
+  transition: background-color 0.25s ease;
+}
+.chip:hover {
+  background: rgba(228, 169, 59, 0.14);
+}
+
+/* ---------- Kod va natija ---------- */
+.result {
+  position: absolute;
+  left: 500px;
+  right: 28px;
+  top: 24px;
+  bottom: 26px;
+  border-radius: 18px;
+  border: 1px solid var(--br);
+  background: #0f1013;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--ease-out);
+}
+.resultOn {
+  opacity: 1;
+  transform: none;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--br);
+  background: #131418;
+  font-size: 13px;
+  color: var(--t2);
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, var(--gold), var(--teal));
+}
+.live {
+  margin-left: auto;
+  color: #6fd3b8;
+}
+.code {
+  margin: 0;
+  padding: 18px 18px 18px 8px;
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.82;
+  color: #cdd5e0;
+  white-space: pre;
+  transition: opacity 0.4s ease;
+}
+.code em {
+  display: inline-block;
+  width: 34px;
+  padding-right: 14px;
+  text-align: right;
+  font-style: normal;
+  color: #4b5361;
+}
+.codeOff {
+  opacity: 0;
+}
+.kw {
+  color: #7fb2ff;
+}
+.str {
+  color: #a9d98f;
+}
+.num {
+  color: #ffc27a;
+}
+.view {
+  position: absolute;
+  inset: 42px 0 0;
+  animation: och 0.7s var(--ease-out) both;
+}
+@keyframes och {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ---------- Yozish maydoni ---------- */
+.composer {
+  position: absolute;
+  z-index: 3;
+  left: 520px;
+  top: 360px;
+  width: 672px;
+  height: 102px;
+  padding: 13px 14px 11px 21px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #131315;
+  box-shadow: 0 30px 60px -30px #000;
+  display: grid;
+  grid-template: 'q q' 1fr 'a b' auto / 1fr auto;
+  align-items: center;
+  transition:
+    left 0.7s var(--ease-out),
+    top 0.7s var(--ease-out),
+    width 0.7s var(--ease-out),
+    border-color 0.4s ease;
+}
+.composerOn {
+  left: 472px;
+  top: 762px;
+  width: 768px;
+}
+.composerOn.composerSplit {
+  left: 308px;
+  top: 744px;
+  width: 430px;
+}
+.composer:focus-within {
+  border-color: rgba(47, 158, 150, 0.75);
+}
+.composer input {
+  grid-area: q;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--t1);
+  font: inherit;
+  font-size: 15.5px;
+}
+.composer input::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+.tools {
+  grid-area: a;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-size: 13.5px;
+  color: #d5d9df;
+}
+.tools > span {
+  margin-left: -10px;
+}
+.composer button {
+  grid-area: b;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #6b4f1d, #1f5a50);
+  color: #0c0c0d;
+  transition: filter 0.3s ease;
+}
+.composer .sendOn {
+  background: linear-gradient(140deg, #f2c35c, #3bb3a4);
+}
+.note {
+  position: absolute;
+  z-index: 3;
+  left: 520px;
+  top: 868px;
+  width: 672px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+  color: #7f8793;
+}
+.note b {
+  display: none;
+  font-weight: 500;
+  color: #c9ced6;
+}
+.note.composerSplit {
+  left: 308px;
+  width: 430px;
+  top: 856px;
+  font-size: 11.5px;
+}
+
+/* ---------- Telefon ---------- */
+.m .side {
+  display: none;
+}
+.m .panel {
+  left: 0;
+  top: 61px;
+}
+.m .talk,
+.m .split .talk {
+  left: 14px;
+  right: 14px;
+  width: auto;
+  bottom: 134px;
+}
+.m .ai {
+  grid-template-columns: minmax(0, 1fr);
+}
+.m .ai > img {
+  display: none;
+}
+.m .ai > div {
+  justify-items: stretch;
+}
+.m .think,
+.m .chip {
+  justify-self: start;
+}
+.back {
+  align-self: flex-start;
+  font-size: 13.5px;
+  color: #ffd88f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.m .result {
+  position: relative;
+  inset: auto;
+  height: 492px;
+}
+.m .code {
+  padding: 12px 8px 12px 0;
+  font-size: 11.5px;
+}
+.picks {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 292px;
+  display: grid;
+  gap: 10px;
+}
+.picks button {
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--br);
+  background: linear-gradient(160deg, #1a1b1f, #111215);
+  text-align: left;
+  animation: kir 0.6s var(--ease-out) both;
+}
+.picks b {
+  font-size: 16px;
+  font-weight: 650;
+}
+.picks span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--t3);
+}
+.m .composer,
+.m .composerOn,
+.m .composerOn.composerSplit {
+  left: 12px;
+  top: auto;
+  bottom: 44px;
+  width: 378px;
+  height: 88px;
+  padding: 9px 11px 9px 17px;
+  border-radius: 22px;
+}
+.m .composer input {
+  font-size: 16px;
+}
+.m .note,
+.m .note.composerSplit {
+  left: 14px;
+  width: 374px;
+  top: auto;
+  bottom: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me,
+  .ai,
+  .view,
+  .thinking,
+  .picks button {
+    animation: none;
+  }
+}

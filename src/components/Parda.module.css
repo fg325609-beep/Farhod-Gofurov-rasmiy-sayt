@@ -1,0 +1,177 @@
+.parda {
+  --p: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: none;
+  overflow: hidden;
+  perspective: 1900px;
+  background: transparent;
+}
+:global(html.yuk) .parda,
+:global(html.otish) .parda,
+:global(html.ketish) .parda {
+  display: block;
+}
+/* Skript ishlamay qolsa ham sahifa ochiladi */
+:global(html.yuk) .parda,
+:global(html.otish) .parda {
+  animation: yoq 1ms 8s forwards;
+}
+@keyframes yoq {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Tavaqalar ---------- */
+.tavaqa {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.05%;
+  background: linear-gradient(180deg, #101b2d 0%, #0b1322 55%, #080e19 100%);
+  backface-visibility: hidden;
+}
+.chap {
+  left: 0;
+  transform-origin: 0 50%;
+}
+.ong {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+/* Rom qirrasi: ingichka yorugʻ chiziq va ichki soya */
+.tavaqa::before {
+  content: '';
+  position: absolute;
+  inset: clamp(18px, 3vw, 44px);
+  border: 1px solid rgba(190, 210, 240, 0.13);
+  box-shadow:
+    inset 0 0 0 5px rgba(4, 8, 15, 0.45),
+    inset 0 0 0 6px rgba(190, 210, 240, 0.07);
+}
+/* Tirqishdan tushgan iliq nur tavaqa yuziga yoyiladi */
+.tavaqa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--p);
+  background: linear-gradient(90deg, transparent 62%, rgba(255, 170, 84, 0.1) 88%, rgba(255, 190, 120, 0.42) 100%);
+}
+.ong::after {
+  transform: scaleX(-1);
+}
+/* Tutqich */
+.ong i {
+  position: absolute;
+  z-index: 1;
+  left: clamp(26px, 4vw, 58px);
+  top: 50%;
+  width: 7px;
+  height: clamp(84px, 13vh, 130px);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #d8dde4 0%, #8a929d 38%, #4a525d 72%, #99a1ab 100%);
+  box-shadow: 10px 14px 22px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Oʻrtadagi nur ---------- */
+.nur {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  margin-left: -1.5px;
+  background: #fff3df;
+  box-shadow:
+    0 0 14px 2px rgba(255, 208, 146, 0.95),
+    0 0 60px 10px rgba(255, 160, 70, 0.55),
+    0 0 160px 40px rgba(255, 140, 50, 0.28);
+  transform: scaleY(var(--p));
+}
+
+/* ---------- Foiz ---------- */
+.son {
+  position: absolute;
+  left: max(var(--pad), 28px);
+  bottom: clamp(8px, 2vh, 28px);
+  font-family: var(--serif);
+  font-variation-settings:
+    'wght' 420,
+    'wdth' 74;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(6.5rem, 19vw, 19rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: #f4f5f6;
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s var(--ease-out);
+}
+:global(html.otish) .son,
+:global(html.ketish) .son {
+  display: none;
+}
+
+/* ---------- Ochilish ---------- */
+:global(html.parda-och) .parda {
+  pointer-events: none;
+  animation: none;
+}
+:global(html.parda-och) .chap {
+  transform: rotateY(96deg);
+  transition: transform 1.35s cubic-bezier(0.72, 0, 0.18, 1);
+}
+:global(html.parda-och) .ong {
+  transform: rotateY(-96deg);
+  transition: transform 1.35s cubic-bezier(0.72, 0, 0.18, 1);
+}
+:global(html.parda-och) .nur {
+  opacity: 0;
+  transform: scale(26, 1);
+  transition:
+    transform 1s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 0.9s ease 0.1s;
+}
+:global(html.parda-och) .son {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+/* ---------- Yopilish ---------- */
+:global(html.ketish) .chap {
+  animation: yop-chap 0.6s cubic-bezier(0.5, 0, 0.15, 1) both;
+}
+:global(html.ketish) .ong {
+  animation: yop-ong 0.6s cubic-bezier(0.5, 0, 0.15, 1) both;
+}
+:global(html.ketish) .nur {
+  --p: 1;
+  animation: chiq 0.3s 0.32s both;
+}
+:global(html.otish:not(.parda-och)) .nur,
+:global(html.otish:not(.parda-och)) .tavaqa::after {
+  --p: 1;
+}
+@keyframes yop-chap {
+  from {
+    transform: rotateY(96deg);
+  }
+}
+@keyframes yop-ong {
+  from {
+    transform: rotateY(-96deg);
+  }
+}
+@keyframes chiq {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parda {
+    display: none !important;
+  }
+}

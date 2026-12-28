@@ -1,0 +1,308 @@
+.ornatish {
+  --u: clamp(52px, 6vw, 92px);
+  padding-top: clamp(72px, 9vw, 140px);
+  overflow: clip;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 48px;
+}
+.title {
+  font-family: var(--serif);
+  font-variation-settings:
+    'wght' 560,
+    'wdth' 74;
+  font-size: min(clamp(4.5rem, 17.5vw, 20rem), 40vh);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin-left: -0.03em;
+}
+/* Pastga tushadigan harflar (g, y) niqobda kesilmasin */
+.title :global(.rt-w) {
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
+}
+.lead {
+  max-width: 22ch;
+  padding-bottom: 1.1em;
+}
+
+/* ---------- Qurilma tanlash: klaviatura qalpoqchalari ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 0.09);
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.cap {
+  --s: calc(var(--w) * var(--u) / var(--kw));
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) * var(--u));
+  height: calc(247 * var(--s));
+  background: url('/qurilma/qalpoq.webp') no-repeat;
+  background-size: calc(var(--aw) * var(--s)) calc(var(--ah) * var(--s));
+  background-position: calc(-1 * var(--x) * var(--s)) calc(-1 * var(--y) * var(--s));
+  filter: drop-shadow(0 calc(var(--u) * 0.14) calc(var(--u) * 0.12) rgba(60, 40, 18, 0.34));
+  color: #f6f1e6;
+  font-weight: 620;
+  font-size: calc(var(--u) * 0.27);
+  letter-spacing: -0.015em;
+  line-height: 1;
+  transition:
+    transform 0.28s var(--ease-out),
+    filter 0.28s ease;
+}
+.cap > span {
+  translate: 0 -10%;
+}
+.cap small {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.9em;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .cap:hover {
+    transform: translateY(-4px);
+  }
+}
+.cap:active,
+.capOn,
+.capOn:hover {
+  transform: translateY(calc(var(--u) * 0.06));
+  filter: drop-shadow(0 calc(var(--u) * 0.04) calc(var(--u) * 0.05) rgba(60, 40, 18, 0.5));
+}
+.cap:focus-visible {
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* ---------- Asosiy qism ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(48px, 5vw, 76px);
+}
+.need {
+  font-size: var(--fs-lg);
+  color: var(--fg-2);
+}
+.files {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  justify-items: start;
+}
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+.file p {
+  display: grid;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+.file p span {
+  font-variant-numeric: tabular-nums;
+}
+.ver {
+  font-size: var(--fs-sm);
+  color: var(--fg-2);
+}
+.qrRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.qr {
+  flex: none;
+  width: clamp(128px, 11vw, 168px);
+  height: auto;
+}
+.qrRow > div {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.qrText {
+  max-width: 26ch;
+  line-height: 1.45;
+}
+
+.steps {
+  margin-top: clamp(30px, 3.4vw, 52px);
+}
+.steps li {
+  position: relative;
+  border-top: 1px solid var(--line-strong);
+}
+.steps li:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+.steps button {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 17px 0;
+  text-align: left;
+}
+.raqam {
+  width: 1.1em;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.steps b {
+  font-size: var(--fs-h3);
+  font-weight: 560;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  opacity: 0.62;
+  transition: opacity 0.35s ease;
+}
+.stepOn b,
+.steps button:hover b {
+  opacity: 1;
+}
+.batafsil {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease-out);
+}
+.stepOn .batafsil {
+  grid-template-rows: 1fr;
+}
+.batafsil > div {
+  overflow: hidden;
+  padding-left: calc(1.5rem * 1.1 + 16px);
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+.stepOn .batafsil > div {
+  visibility: visible;
+  transition: none;
+}
+.batafsil p {
+  max-width: 46ch;
+  padding-bottom: 20px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+/* Qadam vaqti: tepadagi chiziq toʻlib boradi */
+.vaqt {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.stepOn .vaqtOn {
+  animation: vaqt 5.2s linear both;
+}
+@keyframes vaqt {
+  to {
+    transform: none;
+  }
+}
+.buyruq {
+  display: flex;
+  align-items: stretch;
+  margin: -6px 0 22px;
+  border-radius: 10px;
+  background: var(--siyoh);
+  color: #e9edf3;
+  overflow: hidden;
+}
+.buyruq code {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.steps .buyruq button {
+  width: auto;
+  padding: 0 16px;
+  align-items: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: #253246;
+}
+
+/* ---------- Qurilma ---------- */
+.device {
+  --dev-h: clamp(520px, 48vw, 720px);
+  position: sticky;
+  top: calc(var(--nav-h) + 12px);
+}
+.device > div {
+  --lw: clamp(600px, 60vw, 1060px);
+  --th: clamp(520px, 47vw, 700px);
+}
+
+@media (max-width: 1099px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .device {
+    position: relative;
+    top: 0;
+    order: -1;
+    --dev-h: min(86vw, 620px);
+    margin-inline: calc(-1 * var(--pad));
+  }
+  .device > div {
+    --lw: min(124vw, 980px);
+    --th: min(150vw, 620px);
+  }
+  .device:has([data-telefon='phone']) {
+    --dev-h: min(150vw, 640px);
+  }
+}
+@media (max-width: 700px) {
+  .ornatish {
+    --u: min(74px, calc((100vw - 2 * var(--pad) - 10px) / 6.68));
+  }
+  .tabs {
+    row-gap: 30px;
+  }
+  .cap small {
+    bottom: -1.6em;
+    font-size: 0.8125rem;
+  }
+  .lead {
+    padding-bottom: 0;
+  }
+  .qr {
+    display: none;
+  }
+  .qrText {
+    display: none;
+  }
+  .file :global(.btn) {
+    height: 50px;
+  }
+}

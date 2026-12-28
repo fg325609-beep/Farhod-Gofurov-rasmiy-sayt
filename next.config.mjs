@@ -22,7 +22,7 @@ const nextConfig = {
       },
       {
         // Suratlar katta va kam oʻzgaradi — brauzer ularni bir kun saqlab turadi
-        source: '/sahna/(.*)',
+        source: '/:papka(sahna|kadr|qurilma|men)/:fayl*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       },
     ];

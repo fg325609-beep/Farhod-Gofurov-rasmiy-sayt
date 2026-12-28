@@ -1,0 +1,40 @@
+.yakun {
+  padding-block: clamp(96px, 12vw, 190px) clamp(72px, 8vw, 120px);
+  overflow: hidden;
+}
+.yakun::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 90% at 50% 118%, rgba(255, 152, 66, 0.42), rgba(255, 140, 50, 0.12) 46%, transparent 74%);
+}
+.yakun > div {
+  position: relative;
+}
+.title {
+  font-family: var(--serif);
+  font-variation-settings:
+    'wght' 560,
+    'wdth' 74;
+  font-size: min(clamp(3.5rem, 11.4vw, 14rem), 34vh);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.title :global(.rt-w) {
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 60px;
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

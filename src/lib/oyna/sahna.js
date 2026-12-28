@@ -206,6 +206,13 @@ export class Sahna {
     const iy = (y * this.H - top) / k;
     return this.S.hero.cells.findIndex((c) => ix > c.win[0] && ix < c.win[2] && iy > c.win[1] && iy < c.win[3]);
   }
+  /** Oʻrtadagi deraza hozir ekranda qayerda: hikoya aynan shu derazani devordan ajratib oladi. */
+  windowBox() {
+    if (!this.hero || !this.frame || this.contact) return null;
+    const { left, top, k } = this.heroBox();
+    const [x0, y0, x1, y1] = this.S.hero.cells[this.S.hero.order[0]].win;
+    return { x: left + x0 * k, y: top + y0 * k, w: (x1 - x0) * k, h: (y1 - y0) * k };
+  }
   tap(x, y) {
     this.dirty = 200;
     const i = this.hitWindow(x, y);

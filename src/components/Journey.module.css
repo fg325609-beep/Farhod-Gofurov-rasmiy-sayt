@@ -32,7 +32,7 @@
   color: var(--chiroq);
 }
 .unit {
-  white-space: nowrap;
+  white-space: pre;
   font-weight: 500;
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   letter-spacing: -0.02em;

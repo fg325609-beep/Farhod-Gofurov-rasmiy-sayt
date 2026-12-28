@@ -12,11 +12,12 @@
 .still {
   --k: 0.625;
   --name: 0.182;
+  --bosh: 4.5vh;
   --full: 100vh;
   --h: max(calc(100vw * var(--k)), var(--full));
   position: absolute;
   left: 50%;
-  top: calc(-1 * clamp(0px, var(--h) * var(--name) - var(--nav-h) - 4.5vh, var(--h) - var(--full)));
+  top: calc(-1 * clamp(0px, var(--h) * var(--name) - var(--nav-h) - var(--bosh), var(--h) - var(--full)));
   width: calc(var(--h) / var(--k));
   height: var(--h);
   max-width: none;
@@ -26,6 +27,11 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .still {
     transform: translateX(-50%) scale(1.014);
+  }
+}
+@media (min-aspect-ratio: 96/100) and (max-height: 680px) {
+  .still {
+    --bosh: 1.5vh;
   }
 }
 @supports (height: 100lvh) {

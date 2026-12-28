@@ -81,6 +81,74 @@
   transform: none;
   transform-origin: 0 50%;
 }
+.links {
+  align-items: center;
+}
+.main {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: var(--chiroq);
+  color: var(--siyoh);
+  transition: background-color 0.3s ease;
+}
+.main:hover {
+  background: #ffd29f;
+}
+.kun .main {
+  background: var(--siyoh);
+  color: #fff;
+}
+.kun .main:hover {
+  background: #2b4a78;
+}
+
+/* Tovush: jim turganda toʻrtta nuqta, yoqilganda jonli tolqin */
+.ovoz {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+.ovoz:hover {
+  background: var(--n-soft);
+}
+.ovoz i {
+  width: 2.5px;
+  height: 16px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.18);
+  transition: transform 0.4s var(--ease-out);
+}
+.ovozOn i {
+  animation: tolqin 0.9s ease-in-out infinite alternate;
+}
+.ovozOn i:nth-child(2) {
+  animation-duration: 0.62s;
+}
+.ovozOn i:nth-child(3) {
+  animation-duration: 0.78s;
+}
+.ovozOn i:nth-child(4) {
+  animation-duration: 0.54s;
+}
+@keyframes tolqin {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 .langs {
   display: flex;
   margin-left: clamp(4px, 1vw, 16px);
@@ -176,6 +244,9 @@
   animation: menuIn 0.8s var(--ease-out) both;
   animation-delay: calc(var(--k) * 50ms + 40ms);
 }
+.panelMain {
+  color: var(--chiroq);
+}
 .panelFoot {
   display: flex;
   flex-wrap: wrap;
@@ -202,5 +273,22 @@
   }
   .menuBtn {
     display: inline-flex;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .menuBtn {
+    margin-left: 4px;
+  }
+}
+@media (max-width: 520px) {
+  .menuLabel,
+  .ovoz {
+    display: none;
+  }
+  .main {
+    height: 40px;
+    padding: 0 14px;
+    font-size: var(--fs-sm);
   }
 }

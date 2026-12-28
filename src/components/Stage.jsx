@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/motion';
 import { stage } from '@/lib/oyna/stage';
+import { ochilgach } from '@/lib/parda';
 import styles from './Stage.module.css';
 
 // Butun sahifa ortida turadigan suratlar. Birinchi surat oddiy <img> boʻlib darhol
@@ -69,7 +70,10 @@ export default function Stage() {
       if (!host.classList.contains(styles.on)) {
         host.classList.add(styles.on);
         root.dataset.oyna = 'on';
-        if (!stage.chosen) timer = setTimeout(() => !dead && !stage.chosen && stage.setPower(true), reduced ? 0 : 650);
+        // Chiroqlar parda ochilgandan keyin yonadi — mehmon buni koʻrib qolsin
+        ochilgach(() => {
+          if (!stage.chosen) timer = setTimeout(() => !dead && !stage.chosen && stage.setPower(true), reduced ? 0 : 750);
+        });
       }
       host.parentElement.classList.toggle(
         'uy-kursor',
@@ -156,7 +160,16 @@ export default function Stage() {
         <source media={TALL} srcSet="/sahna/t/hero-off.webp" width={1080} height={2100} />
         {/* Birinchi surat: oʻlchami va oʻrni CSSʼda, canvas ham aynan shu yerga chizadi. */}
         {}
-        <img ref={stillRef} className={styles.still} src="/sahna/w/hero-off.webp" width={2048} height={1280} alt="" fetchPriority="high" />
+        <img
+          data-birinchi
+          ref={stillRef}
+          className={styles.still}
+          src="/sahna/w/hero-off.webp"
+          width={2048}
+          height={1280}
+          alt=""
+          fetchPriority="high"
+        />
       </picture>
       <noscript>
         <picture>

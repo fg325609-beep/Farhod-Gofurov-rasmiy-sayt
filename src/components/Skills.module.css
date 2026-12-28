@@ -1,60 +1,115 @@
-/* Devorga derazadan tushgan ertalabki yorugʻlik */
 .skills {
+  --u: clamp(46px, 6vw, 104px);
   background: var(--beton);
-  padding-block: clamp(120px, 15vw, 240px);
+  padding-top: clamp(96px, 11.5vw, 176px);
   overflow: hidden;
 }
-.skills::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/sahna/soya.jpg') 50% 50% / cover no-repeat;
-}
-.grid {
+.head {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2vw, 32px);
-  row-gap: 56px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 48px;
 }
 .title {
-  grid-column: 1 / span 5;
+  max-width: 12ch;
 }
-.groups {
-  grid-column: 7 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(36px, 4vw, 56px) 32px;
+.hint {
+  padding-bottom: 0.5em;
+  color: var(--fg-2);
 }
-.group {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-}
-.groupTitle {
-  font-weight: 560;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-}
-.items {
-  display: grid;
-  gap: 4px;
-}
-.items li {
-  font-size: var(--fs-lg);
-  line-height: 1.45;
-  color: #2f3843;
+:global(html:not(.motion-ok)) .hint {
+  display: none;
 }
 
-@media (max-width: 960px) {
-  .title,
-  .groups {
-    grid-column: 1 / -1;
+/* ---------- Terilgan holat (JSʼsiz ham shunday) ---------- */
+.area {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  max-width: var(--maxw);
+  margin: 48px auto 0;
+  padding: 0 var(--pad) 72px;
+}
+.group,
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Qalpoqcha ---------- */
+.cap {
+  /* bitta atlas pikselining ekrandagi oʻlchami */
+  --s: calc(var(--w) * var(--u) / var(--kw));
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--w) * var(--u));
+  height: calc(247 * var(--s));
+  background: url('/qurilma/qalpoq.webp') no-repeat;
+  background-size: calc(var(--aw) * var(--s)) calc(var(--ah) * var(--s));
+  background-position: calc(-1 * var(--x) * var(--s)) calc(-1 * var(--y) * var(--s));
+  font-weight: 600;
+  font-size: calc(var(--u) * 0.272);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  color: #20262e;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cap span {
+  translate: 0 -8%;
+}
+.dark {
+  color: #f6f1e6;
+}
+
+/* ---------- Jonli holat ---------- */
+.kutadi {
+  display: block;
+  /* uyum sarlavhaga chiqib ketmasin: qalpoqchalar taxminan 7 qator boʻlib yigʻiladi */
+  height: max(clamp(440px, 74vh, 760px), calc(var(--u) * 7.4));
+  max-width: none;
+  margin-top: 0;
+  padding: 0;
+}
+.kutadi .cap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+}
+.jonli .cap {
+  visibility: visible;
+  cursor: grab;
+  will-change: transform;
+  filter: drop-shadow(0 7px 7px rgba(60, 40, 18, 0.28));
+}
+.ushladi,
+.ushladi .cap {
+  cursor: grabbing;
+}
+
+@media (max-width: 700px) {
+  .skills {
+    --u: clamp(41px, 11.4vw, 56px);
+  }
+  .kutadi {
+    height: max(clamp(520px, 78svh, 720px), calc(var(--u) * 13.2));
   }
 }
-@media (max-width: 460px) {
-  .groups {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+/* Tor ekranda bir qatorga kamroq qalpoqcha sigʻadi, uyum balandroq chiqadi */
+@media (max-width: 480px) {
+  .kutadi {
+    height: max(clamp(520px, 78svh, 720px), calc(var(--u) * 15.5));
+  }
+}
+@media (max-width: 345px) {
+  .kutadi {
+    height: calc(var(--u) * 19);
   }
 }

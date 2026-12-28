@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { profile } from '@/content/profile';
-import { ui } from '@/content/ui';
+import { ui, LANG_META } from '@/content/ui';
 import { tr, formatDate } from '@/lib/i18n';
 import { gsap, finePointer, reducedMotion } from '@/lib/motion';
 import RevealText from '../RevealText';
@@ -30,15 +30,17 @@ function useWide() {
 }
 const KIND = (key) => (key === 'desktop' ? 'laptop' : 'phone');
 
-function Device({ kind, children, label }) {
+// Ramka — suratga olingan haqiqiy qurilma, ekrani shaffof: ichida jonli HTML turadi.
+// data-telefon — kabel ulanadigan joy (src/components/Buyumlar.jsx).
+export function Device({ kind, children, label, className = '' }) {
   return (
-    <div className={`${styles.device} ${kind === 'laptop' ? styles.laptop : styles.phone}`} data-cursor={label} data-telefon={kind}>
-      <div className={styles.screen}>
-        {children}
-        <span className={styles.island} aria-hidden="true" />
-        <span className={styles.glass} aria-hidden="true" />
-      </div>
-      <span className={styles.base} aria-hidden="true" />
+    <div className={`${styles.device} ${kind === 'laptop' ? styles.laptop : styles.phone} ${className}`} data-cursor={label}>
+      <div className={styles.screen}>{children}</div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.ramTel} src="/qurilma/telefon.webp" width={900} height={1800} alt="" loading="lazy" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.ramLap} src="/qurilma/noutbuk.webp" width={1800} height={1250} alt="" loading="lazy" decoding="async" />
+      <span className={styles.body} data-telefon={kind} aria-hidden="true" />
     </div>
   );
 }
@@ -184,8 +186,9 @@ export default function Showcase({ lang }) {
               ))}
             </ul>
           </div>
-          <div data-aos="fade-up" data-aos-delay="200">
-            <Button href={F.url} external icon={<ExternalIcon />}>
+          <div className={styles.ctas} data-aos="fade-up" data-aos-delay="200">
+            <Button href={LANG_META[lang].ish}>{tr(ui.project.page, lang)}</Button>
+            <Button href={F.url} external variant="ghost" icon={<ExternalIcon />}>
               {tr(ui.project.open, lang)}
             </Button>
           </div>

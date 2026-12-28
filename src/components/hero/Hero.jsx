@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { profile } from '@/content/profile';
-import { ui } from '@/content/ui';
+import { ui, LANG_META } from '@/content/ui';
 import { tr } from '@/lib/i18n';
 import Button from '../Button';
 import Switch from './Switch';
@@ -48,7 +48,7 @@ export default function Hero({ lang }) {
             <p className={styles.intro}>{tr(profile.intro, lang)}</p>
           </div>
           <div className={styles.ctas}>
-            <Button href="#toshkentgpt">{tr(ui.hero.ctaWork, lang)}</Button>
+            <Button href={LANG_META[lang].ish}>{tr(ui.hero.ctaWork, lang)}</Button>
             <Button href="#contact" variant="ghost">
               {tr(ui.hero.ctaContact, lang)}
             </Button>

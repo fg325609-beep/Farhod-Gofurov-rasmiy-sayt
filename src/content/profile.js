@@ -17,6 +17,86 @@ export const profile = {
   // RASM: public/farhod.jpg. Almashtirilsa, oʻlchamini ham shu yerda yangilang.
   photo: { src: '/farhod.jpg', width: 1098, height: 1371 },
 
+  // «Fokus»: beshta surat (public/men, foni olib tashlangan), har birida bitta yirik soʻz va qisqa gap.
+  // side — odam qaysi chetda turadi: chap | ong | orta. face — yuzning oʻrni va eni (0…1), fokus belgisi shu yerga tushadi.
+  // [] — boʻlim koʻrinmaydi.
+  fokus: [
+    {
+      src: '/men/1.webp',
+      w: 1158,
+      h: 1170,
+      side: 'chap',
+      face: [0.553, 0.3, 0.32],
+      word: { uz: 'Kuzataman', en: 'Watching', ru: 'Смотрю' },
+      text: {
+        uz: 'Avval odamlarga nima xalaqit berayotganini koʻraman.',
+        en: 'First I look at what gets in people’s way.',
+        ru: 'Сначала вижу, что мешает людям.',
+      },
+      alt: {
+        uz: 'Farhod qoʻllarini birlashtirib, yon tomonga qarab oʻtiribdi',
+        en: 'Farhod sitting with clasped hands, looking to the side',
+        ru: 'Фарход сидит, сцепив руки, и смотрит в сторону',
+      },
+    },
+    {
+      src: '/men/2.webp',
+      w: 1158,
+      h: 1170,
+      side: 'ong',
+      face: [0.76, 0.3, 0.34],
+      word: { uz: 'Oʻylayman', en: 'Thinking', ru: 'Думаю' },
+      text: { uz: 'Kod yozishga shoshilmayman.', en: 'I am in no rush to write code.', ru: 'Писать код не спешу.' },
+      alt: {
+        uz: 'Farhod iyagini qoʻliga tirab, kameraga qarab turibdi',
+        en: 'Farhod resting his chin on his hand, looking at the camera',
+        ru: 'Фарход подпёр подбородок рукой и смотрит в камеру',
+      },
+    },
+    {
+      src: '/men/3.webp',
+      w: 1158,
+      h: 1170,
+      side: 'ong',
+      face: [0.572, 0.27, 0.33],
+      word: { uz: 'Tekshiraman', en: 'Checking', ru: 'Проверяю' },
+      text: { uz: 'Toʻgʻri yoʻlmi, yana bir bor koʻrib chiqaman.', en: 'Is this really the right way?', ru: 'Точно ли это верный путь?' },
+      alt: {
+        uz: 'Farhod qoʻlini labiga qoʻyib, oʻylanib oʻtiribdi',
+        en: 'Farhod deep in thought, his hand at his lips',
+        ru: 'Фарход задумался, приложив руку к губам',
+      },
+    },
+    {
+      src: '/men/4.webp',
+      w: 1158,
+      h: 1038,
+      side: 'ong',
+      face: [0.6, 0.34, 0.44],
+      word: { uz: 'Izlayman', en: 'Searching', ru: 'Ищу' },
+      text: { uz: 'Bundan osonroq yoʻli bormi?', en: 'Maybe there is a simpler one.', ru: 'Может, есть способ проще?' },
+      alt: {
+        uz: 'Farhod iyagini qoʻliga tirab, uzoqqa qarab turibdi',
+        en: 'Farhod resting his chin on his hand, looking into the distance',
+        ru: 'Фарход подпёр подбородок рукой и смотрит вдаль',
+      },
+    },
+    {
+      src: '/men/5.webp',
+      w: 1158,
+      h: 1170,
+      side: 'orta',
+      face: [0.618, 0.225, 0.3],
+      word: { uz: 'Topdim', en: 'Got it', ru: 'Понял' },
+      text: { uz: 'Endi quraman.', en: 'Now I build.', ru: 'Теперь строю.' },
+      alt: {
+        uz: 'Farhod qoʻllarini tizzasiga qoʻyib, kameraga qarab oʻtiribdi',
+        en: 'Farhod with his arms folded on his knee, looking at the camera',
+        ru: 'Фарход сложил руки на колене и смотрит в камеру',
+      },
+    },
+  ],
+
   // Toʻliq ism («Men haqimda» boʻlimida).
   fullName: { uz: 'Farhod Gʻofurov Bahodir oʻgʻli', en: 'Farhod Gʻofurov Bahodir oʻgʻli', ru: 'Гафуров Фарход Баходир угли' },
 
@@ -39,23 +119,52 @@ export const profile = {
     ru: 'Сначала делал сырьё для оконных рам. Потом тянул электрику в новостройках. Теперь делаю окна в браузере и ИИ-агентов.',
   },
 
-  // Yoʻl hikoyasi: har boʻlimda bitta buyum qismlardan yigʻiladi. Tartibi: rom → tok → kod → ai.
-  // notes — buyum yonidagi izohlar: x, y — buyum markazidan (surat pikselida), l — chiziq uzunligi.
+  // Yoʻl hikoyasi: har boʻlimda bitta buyum kinosi. Tartibi: rom → tok → kod → ai.
+  // text — boʻlim boshidagi matn, gap — kino oxirida yirik chiqadigan gap.
+  // notes — buyum qismlariga izoh: key — qism (src/lib/oyna/kadr-data.js), dan/gacha — kinoning
+  // qayerida koʻrinadi (0…1), x/y — yozuv ekranda qayerda turadi (0…1).
   story: [
     {
       key: 'rom',
       title: { uz: 'Rom', en: 'Frame', ru: 'Рама' },
       place: { uz: 'Birinchi ish: Imkon Plast', en: 'First job: Imkon Plast', ru: 'Первая работа: Imkon Plast' },
       notes: [
-        { x: -372, y: -300, text: { uz: 'PVX profil', en: 'PVC profile', ru: 'ПВХ-профиль' } },
-        { x: 366, y: -190, text: { uz: 'shisha paket', en: 'glass unit', ru: 'стеклопакет' }, l: 90 },
-        { x: -372, y: 210, text: { uz: 'rezina zichlagich', en: 'rubber seal', ru: 'уплотнитель' }, l: 90 },
-        { x: 372, y: 70, text: { uz: 'tutqich', en: 'handle', ru: 'ручка' } },
+        { key: 'prof', dan: 0.4, gacha: 0.61, x: 0.035, y: 0.24, text: { uz: 'PVX profil', en: 'PVC profile', ru: 'ПВХ-профиль' } },
+        {
+          key: 'temir',
+          dan: 0.42,
+          gacha: 0.61,
+          x: 0.035,
+          y: 0.44,
+          text: { uz: 'poʻlat oʻzak', en: 'steel core', ru: 'стальной сердечник' },
+        },
+        { key: 'shisha', dan: 0.44, gacha: 0.61, x: 0.875, y: 0.2, text: { uz: 'shisha', en: 'glass', ru: 'стекло' } },
+        {
+          key: 'spacer',
+          dan: 0.46,
+          gacha: 0.61,
+          x: 0.875,
+          y: 0.36,
+          text: { uz: 'alyumin ramka', en: 'aluminium spacer', ru: 'алюминиевая рамка' },
+        },
+        {
+          key: 'rezina',
+          dan: 0.48,
+          gacha: 0.61,
+          x: 0.875,
+          y: 0.56,
+          text: { uz: 'rezina zichlagich', en: 'rubber seal', ru: 'уплотнитель' },
+        },
       ],
       text: {
-        uz: 'Imkon Plast xususiy korxonasida oyna romlari uchun xomashyo ishlab chiqarardik. Oyna nimadan boshlanishini oʻsha yerda koʻrdim.',
-        en: 'At Imkon Plast, a private company, we produced the raw material for window frames. That is where I saw what a window starts from.',
-        ru: 'В частной компании Imkon Plast мы производили сырьё для оконных рам. Там я увидел, с чего начинается окно.',
+        uz: 'Imkon Plast xususiy korxonasida oyna romlari uchun xomashyo ishlab chiqarardik.',
+        en: 'At Imkon Plast, a private company, we produced the raw material for window frames.',
+        ru: 'В частной компании Imkon Plast мы производили сырьё для оконных рам.',
+      },
+      gap: {
+        uz: 'Oyna nimadan boshlanishini oʻsha yerda koʻrdim.',
+        en: 'That is where I saw what a window starts from.',
+        ru: 'Там я увидел, с чего начинается окно.',
       },
     },
     {
@@ -63,26 +172,58 @@ export const profile = {
       title: { uz: 'Tok', en: 'Current', ru: 'Ток' },
       place: { uz: 'Qurilish: elektrik', en: 'Construction: electrician', ru: 'Стройка: электрик' },
       notes: [
-        { x: 130, y: -470, text: { uz: 'patron', en: 'lamp holder', ru: 'патрон' } },
-        { x: -84, y: -190, text: { uz: 'sokol', en: 'screw base', ru: 'цоколь' }, l: 190 },
-        { x: 176, y: 130, text: { uz: 'volfram tola', en: 'tungsten filament', ru: 'вольфрамовая нить' }, l: 150 },
+        { key: 'patron', dan: 0.2, gacha: 0.45, x: 0.4, y: 0.13, text: { uz: 'patron', en: 'lamp holder', ru: 'патрон' } },
+        {
+          key: 'sopol',
+          dan: 0.22,
+          gacha: 0.45,
+          x: 0.47,
+          y: 0.235,
+          text: { uz: 'sopol izolyator', en: 'ceramic insulator', ru: 'керамический изолятор' },
+        },
+        { key: 'sokol', dan: 0.24, gacha: 0.45, x: 0.56, y: 0.345, text: { uz: 'sokol', en: 'screw base', ru: 'цоколь' } },
+        {
+          key: 'tola',
+          dan: 0.26,
+          gacha: 0.45,
+          x: 0.72,
+          y: 0.46,
+          text: { uz: 'volfram tola', en: 'tungsten filament', ru: 'вольфрамовая нить' },
+        },
+        { key: 'kolba', dan: 0.28, gacha: 0.45, x: 0.885, y: 0.6, text: { uz: 'shisha kolba', en: 'glass bulb', ru: 'стеклянная колба' } },
       ],
       hint: { uz: 'Lampochkani bosib koʻring', en: 'Try clicking the bulb', ru: 'Нажмите на лампочку' },
       text: {
-        uz: 'Keyin qurilishga oʻtdim: koʻp qavatli uylarda elektrik boʻlib ishladim. Kabel yetib borgan joyda chiroq yonadi.',
-        en: 'Then I moved to construction and worked as an electrician in apartment blocks. Where the cable reaches, the lights come on.',
-        ru: 'Потом я ушёл на стройку и работал электриком в многоэтажных домах. Куда дошёл кабель, там загорается свет.',
+        uz: 'Keyin qurilishga oʻtdim: koʻp qavatli uylarda elektrik boʻlib ishladim.',
+        en: 'Then I moved to construction and worked as an electrician in apartment blocks.',
+        ru: 'Потом я ушёл на стройку и работал электриком в многоэтажных домах.',
+      },
+      gap: {
+        uz: 'Kabel yetib borgan joyda chiroq yonadi.',
+        en: 'Where the cable reaches, the lights come on.',
+        ru: 'Куда дошёл кабель, там загорается свет.',
       },
     },
     {
       key: 'kod',
       title: { uz: 'Kod', en: 'Code', ru: 'Код' },
       place: { uz: 'Oʻqish: IT Time Academy', en: 'Study: IT Time Academy', ru: 'Учёба: IT Time Academy' },
+      notes: [
+        { key: 'sw', dan: 0.28, gacha: 0.45, x: 0.885, y: 0.2, text: { uz: 'tugma mexanizmi', en: 'key switch', ru: 'переключатель' } },
+        { key: 'plate', dan: 0.3, gacha: 0.45, x: 0.885, y: 0.335, text: { uz: 'jez plita', en: 'brass plate', ru: 'латунная плита' } },
+        { key: 'pcb', dan: 0.32, gacha: 0.45, x: 0.885, y: 0.485, text: { uz: 'plata', en: 'circuit board', ru: 'плата' } },
+        { key: 'case', dan: 0.34, gacha: 0.45, x: 0.885, y: 0.63, text: { uz: 'korpus', en: 'case', ru: 'корпус' } },
+      ],
       hint: { uz: 'Harflarni bosib, yozib koʻring', en: 'Press the keys and type something', ru: 'Нажимайте клавиши и пишите' },
       text: {
-        uz: 'IT Time Academyʼda frontendni oʻqidim. Endi oynalarni brauzerda, kod bilan quraman.',
-        en: 'I studied frontend at IT Time Academy. Now I build windows in the browser, with code.',
-        ru: 'Я изучил фронтенд в IT Time Academy. Теперь собираю окна в браузере, кодом.',
+        uz: 'IT Time Academyʼda frontendni oʻqidim.',
+        en: 'I studied frontend at IT Time Academy.',
+        ru: 'Я изучил фронтенд в IT Time Academy.',
+      },
+      gap: {
+        uz: 'Endi oynalarni brauzerda, kod bilan quraman.',
+        en: 'Now I build windows in the browser, with code.',
+        ru: 'Теперь собираю окна в браузере, кодом.',
       },
     },
     {
@@ -90,14 +231,19 @@ export const profile = {
       title: { uz: 'AI', en: 'AI', ru: 'ИИ' },
       place: { uz: 'Hozir: AI agentlar', en: 'Now: AI agents', ru: 'Сейчас: ИИ-агенты' },
       notes: [
-        { x: 440, y: -96, text: { uz: 'AI agentlar', en: 'AI agents', ru: 'ИИ-агенты' }, l: 80 },
-        { x: -440, y: 10, text: { uz: 'AI montaj', en: 'AI video editing', ru: 'ИИ-монтаж' }, l: 80 },
-        { x: 560, y: 150, text: { uz: 'vibe coding', en: 'vibe coding', ru: 'вайб-кодинг' } },
+        { key: 'lid', dan: 0.36, gacha: 0.56, x: 0.8, y: 0.17, text: { uz: 'qopqoq', en: 'lid', ru: 'крышка' } },
+        { key: 'die', dan: 0.38, gacha: 0.56, x: 0.8, y: 0.35, text: { uz: 'kristall', en: 'silicon die', ru: 'кристалл' } },
+        { key: 'sub', dan: 0.4, gacha: 0.56, x: 0.82, y: 0.53, text: { uz: 'taglik', en: 'substrate', ru: 'подложка' } },
       ],
       text: {
-        uz: 'Hozir franshiza yoʻnalishida ishlayman: AI agentlar quraman, AI bilan video montaj va vibe coding qilaman.',
-        en: 'Today I work in franchising: I build AI agents, edit video with AI and do vibe coding.',
-        ru: 'Сейчас я работаю в сфере франшизы: создаю ИИ-агентов, монтирую видео с помощью ИИ и занимаюсь вайб-кодингом.',
+        uz: 'Hozir franshiza yoʻnalishida ishlayman.',
+        en: 'Today I work in franchising.',
+        ru: 'Сейчас я работаю в сфере франшизы.',
+      },
+      gap: {
+        uz: 'AI agentlar quraman, AI bilan video montaj va vibe coding qilaman.',
+        en: 'I build AI agents, edit video with AI and do vibe coding.',
+        ru: 'Создаю ИИ-агентов, монтирую видео с ИИ и занимаюсь вайб-кодингом.',
       },
     },
   ],
@@ -408,6 +554,7 @@ export const profile = {
       items: ['Node.js', 'Upstash Redis', 'NextAuth', 'Vercel'],
     },
     {
+      accent: true, // toʻq sariq qalpoqcha
       group: { uz: 'Sunʼiy intellekt', en: 'AI', ru: 'Искусственный интеллект' },
       items: [
         { uz: 'AI agentlar', en: 'AI agents', ru: 'ИИ-агенты' },

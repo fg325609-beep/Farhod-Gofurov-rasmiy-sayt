@@ -3,10 +3,14 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/motion';
 import { stage } from '@/lib/oyna/stage';
+import { tovush } from '@/lib/tovush';
 import styles from './Buyumlar.module.css';
 
-// Hikoya boʻlimlari ustidagi shaffof canvas: buyumlar va ularni bogʻlaydigan kabel
-// (src/lib/oyna/buyum.js). Yirik harflar uning ostida, matn esa ustida turadi.
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+// Hikoya boʻlimlari ustidagi shaffof canvas: skroll bilan aylanadigan kino, buyumlar
+// va ularni bogʻlaydigan kabel (src/lib/oyna/buyum.js). Yirik harflar uning ostida,
+// matn va izohlar esa ustida turadi.
 export default function Buyumlar() {
   const ref = useRef(null);
 
@@ -21,19 +25,55 @@ export default function Buyumlar() {
     let dead = false;
     let last = 0;
     let still = 0;
+    let wasLit = false;
     const slow = { n: 0, sum: 0 };
 
     const measure = () => {
       if (!scene) return;
       scene.resize(canvas.clientWidth || 1, canvas.clientHeight || 1, window.devicePixelRatio || 1);
-      // Izohlar (callout) buyumning oʻrni va kattaligiga bogʻlanadi
-      scene.scenes.forEach((sc) => {
-        const p = scene.spot(sc.key);
-        sc.front.style.setProperty('--ox', `${p.x.toFixed(1)}px`);
-        sc.front.style.setProperty('--oy', `${p.y.toFixed(1)}px`);
-        sc.front.style.setProperty('--os', p.s.toFixed(4));
-      });
+      scene.scenes.forEach((sc) =>
+        sc.notes.forEach((n) => {
+          n.w = n.text.offsetWidth;
+          n.shown = true;
+        }),
+      );
       still = 0;
+    };
+
+    // Izoh: nuqta buyum qismi bilan birga yuradi, yozuv joyida turadi, ingichka chiziq ularni bogʻlaydi
+    const notes = (sc) => {
+      if (!sc.rect) return;
+      const { W, H } = scene;
+      const f = scene.fit(sc.key);
+      if (scene.wide)
+        sc.notes.forEach((n) => {
+          const on = sc.u >= n.from && sc.u <= n.to && sc.e >= 1;
+          if (on !== n.on) {
+            n.el.classList.toggle('izoh-on', on);
+            n.on = on;
+          }
+          if (!on && !n.shown) return;
+          n.shown = on;
+          const P = scene.track(sc.key, n.key, sc.u);
+          if (!P) return;
+          const [x, sy] = scene.spot(sc, P);
+          const y = sy - sc.top;
+          const pad = Math.max(20, W * 0.028);
+          const lx = clamp(f.x + n.x * f.w, pad, W - pad - n.w);
+          const ly = clamp(f.y + n.y * f.h, 84, H - 60);
+          const ex = lx > x ? lx - 10 : lx + n.w + 10;
+          const len = Math.hypot(ex - x, ly - y);
+          n.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          n.line.style.width = `${len.toFixed(1)}px`;
+          n.line.style.transform = `rotate(${Math.atan2(ly - y, ex - x).toFixed(4)}rad)`;
+          n.text.style.transform = `translate3d(${(lx - x).toFixed(1)}px, ${(ly - y).toFixed(1)}px, 0) translateY(-50%)`;
+        });
+      // Izohlar chiqqanidan keyin orqadagi yirik harflar chekinadi: diqqat buyumda va matnda
+      const dim = sc.notes.length > 0 && sc.u >= sc.notes[0].from && sc.e >= 1;
+      if (dim !== sc.dim) {
+        sc.art.classList.toggle('xira', dim);
+        sc.dim = dim;
+      }
     };
 
     const place = () => {
@@ -45,20 +85,30 @@ export default function Buyumlar() {
         sc.atop = a.top;
         sc.bottom = a.bottom;
         sc.top = f.top;
-        // s: 0 — endi koʻrina boshladi, 1 — ekranga toʻliq keldi, keyin yopishib turgan davri
-        sc.s = Math.min(1, Math.max(0, 1 - a.top / vh)) + (Math.max(0, -a.top) / Math.max(1, a.height - vh)) * 1.4;
-        sc.s = Math.min(2.4, sc.s);
+        // e: boʻlim ekranga kirishi (0…1), p: yopishib turgan davri (0…1), s: kabel uchun umumiy oʻlchov
+        sc.e = clamp(1 - a.top / vh);
+        sc.p = clamp(-a.top / Math.max(1, a.height - vh));
+        sc.s = sc.e + sc.p * 1.4;
         if (a.bottom > -vh * 0.1 && a.top < vh * 1.1) near = true;
-        const A = scene.assembly(sc);
-        sc.art.classList.toggle('yigildi', A >= 0.985);
+        const part = sc.u >= sc.turn ? '2' : '1';
+        if (sc.part !== part) {
+          sc.art.dataset.qism = part;
+          sc.part = part;
+        }
         if (sc.key === 'tok') {
           const v = scene.lamp.toFixed(3);
           if (sc.lampWas !== v) {
             sc.art.style.setProperty('--nur', v);
             sc.lampWas = v;
           }
+          const lit = scene.lamp > 0.6;
+          if (lit !== wasLit && a.top < vh * 0.5 && a.bottom > vh * 0.5) tovush(lit ? 'yon' : 'och');
+          wasLit = lit;
         }
+        notes(sc);
       });
+      const first = scene.scenes[0];
+      scene.house = first && first.e > 0 && first.e < 1 ? stage.engine?.windowBox?.() || null : null;
       // Kabelning oxiri: ToshkentGPT telefoni
       const dev = show && Array.from(show.querySelectorAll('[data-telefon]')).find((d) => d.offsetParent !== null);
       scene.end = null;
@@ -67,19 +117,18 @@ export default function Buyumlar() {
         const d = dev.getBoundingClientRect();
         if (s.top < vh * 1.05 && s.bottom > -40) {
           const mid = d.top + d.height / 2;
-          const p = Math.min(1, Math.max(0, (vh * 0.9 - s.top) / Math.max(vh * 0.4, vh * 0.3 - s.top + mid)));
+          const p = clamp((vh * 0.9 - s.top) / Math.max(vh * 0.4, vh * 0.3 - s.top + mid));
           scene.end = { x: d.left + d.width / 2, y: d.bottom, w: d.width, h: d.height, top: s.top, lap: dev.dataset.telefon === 'laptop' };
           scene.end.p = reduced ? 1 : p;
           show.dataset.tok = scene.end.p > 0.985 ? 'bor' : 'yoq';
           near = true;
-          show.dataset.tok = scene.end.p > 0.985 ? 'bor' : 'yoq';
         }
       }
       return near;
     };
 
     const tick = (time) => {
-      if (!scene?.kabel || document.hidden) return;
+      if (!scene || document.hidden) return;
       const near = place();
       if (!near) {
         if (!still) scene.draw();
@@ -137,15 +186,18 @@ export default function Buyumlar() {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      scene?.kick(Math.max(-0.5, Math.min(0.5, (y - lastY) * 0.0012)));
+      scene?.kick(clamp((y - lastY) * 0.0012, -0.5, 0.5));
       lastY = y;
     };
-    const offKey = stage.onKey((code) => scene?.press(code));
+    const offKey = stage.onKey((code) => {
+      scene?.press(code);
+      tovush('tugma');
+    });
 
     import('@/lib/oyna/buyum')
       .then(async ({ Buyumlar: Engine }) => {
         if (dead) return;
-        scene = new Engine(canvas, { reduced, coarse });
+        scene = new Engine(canvas, { reduced, coarse, tall: window.innerWidth < 760 });
         scene.scenes = arts.map((art, i) => ({
           i,
           key: art.dataset.sahna,
@@ -153,6 +205,23 @@ export default function Buyumlar() {
           art,
           front: art.querySelector('[data-old]'),
           side: art.dataset.tomon === 'ong' ? 1 : -1,
+          turn: Number(art.dataset.burilish) || 0.6,
+          notes: Array.from(art.querySelectorAll('[data-izoh]'), (el) => ({
+            el,
+            line: el.querySelector('i'),
+            text: el.querySelector('span'),
+            key: el.dataset.izoh,
+            from: Number(el.dataset.dan),
+            to: Number(el.dataset.gacha),
+            x: Number(el.dataset.x),
+            y: Number(el.dataset.y),
+            w: 0,
+            on: false,
+            shown: true,
+          })),
+          u: 0,
+          e: 0,
+          p: 0,
           s: 0,
           top: 1e5,
           atop: 1e5,
@@ -162,6 +231,7 @@ export default function Buyumlar() {
         measure();
         gsap.ticker.add(tick);
         await scene.load();
+        still = 0;
       })
       .catch((err) => console.warn('Buyumlar yuklanmadi:', err?.message));
 
@@ -174,6 +244,7 @@ export default function Buyumlar() {
     return () => {
       dead = true;
       offKey();
+      scene?.stop();
       gsap.ticker.remove(tick);
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
